@@ -69,7 +69,7 @@ export default function IndustryRankingsPage() {
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f2f5" />
                   <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11, fill: '#64748b' }} />
                   <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: '#334155' }} width={125} />
-                  <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid #e2e8f0', fontSize: 12 }} formatter={(v: number) => [`${v.toFixed(1)}`, 'Score']} />
+                  <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid #e2e8f0', fontSize: 12 }} formatter={(v) => [`${Number(v).toFixed(1)}`, 'Score']} />
                   <Bar dataKey="score" radius={[0, 4, 4, 0]}>
                     {chartData.map((_, i) => <Cell key={i} fill={RANK_COLORS[i % RANK_COLORS.length]} fillOpacity={0.85} />)}
                   </Bar>

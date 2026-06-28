@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   CheckCircle2, XCircle, AlertTriangle, Smartphone, Navigation2,
-  Lock, Route, BarChart3, RefreshCw, ChevronDown, ChevronRight,
+  Lock, ChevronDown, ChevronRight,
   ClipboardCheck,
 } from 'lucide-react';
 import { useQAChecklists, useQAResults, QA_CATEGORIES } from '../../hooks/useQAGate';
@@ -52,7 +52,7 @@ export default function ProductionReadinessDashboardPage() {
   const [activeFilter, setActiveFilter] = useState<string>('');
 
   const toggleCat = (cat: string) =>
-    setExpandedCat(prev => { const s = new Set(prev); s.has(cat) ? s.delete(cat) : s.add(cat); return s; });
+    setExpandedCat(prev => { const s = new Set(prev); if (s.has(cat)) s.delete(cat); else s.add(cat); return s; });
 
   const resultMap = new Map(results.map(r => [r.checklist_id, r]));
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageSquare, Copy, CheckCircle2, Search, Database, Bell, CreditCard, Tag, ChevronRight } from 'lucide-react';
+import { Copy, CheckCircle2, Search, Database, Bell } from 'lucide-react';
 import { usePromptLibrary, useNotificationTemplates, type PromptEntry, type NotificationTemplate } from '../../hooks/useEngineData';
 import { supabase } from '../../lib/supabase';
 
@@ -37,7 +37,7 @@ export function PromptManager() {
   const { data: prompts, loading } = usePromptLibrary();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
-  const [copied, setCopied] = useState<string | null>(null);
+  const [, setCopied] = useState<string | null>(null);
 
   const categories = ['all', ...Array.from(new Set(prompts.map(p => p.category ?? 'uncategorized').filter(Boolean)))];
   const filtered = prompts.filter(p => {
@@ -125,7 +125,7 @@ function TemplateCard({ tmpl }: { tmpl: NotificationTemplate }) {
           <div><p className="text-xs font-semibold text-slate-500 mb-1">Body Template</p>
             <pre className="text-xs text-slate-600 bg-slate-50 rounded-lg p-2 overflow-x-auto whitespace-pre-wrap font-mono">{tmpl.body_template}</pre>
           </div>
-          {tmpl.variables && (
+          {!!tmpl.variables && (
             <div><p className="text-xs font-semibold text-slate-500 mb-1">Variables</p>
               <pre className="text-xs text-slate-600 bg-slate-50 rounded-lg p-2">{JSON.stringify(tmpl.variables, null, 2)}</pre>
             </div>

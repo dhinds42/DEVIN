@@ -1,10 +1,10 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Activity, AlertTriangle, AlertOctagon, CheckCircle2, XCircle,
-  Clock, RefreshCw, Zap, Database, BarChart3, Shield, Layers,
-  ExternalLink, ChevronDown, ChevronUp, Plug, ArrowRight, Search,
-  TrendingDown, PauseCircle, Play, Settings, Info, BookOpen,
+  Clock, RefreshCw, Zap, Database, BarChart3,
+  ExternalLink, ChevronDown, ChevronUp, Plug,
+  TrendingDown, PauseCircle, Play,
 } from 'lucide-react';
 import { useFeedHealth, type FeedSource, type FeedSyncLog, type FeedType } from '../../hooks/useFeedHealth';
 

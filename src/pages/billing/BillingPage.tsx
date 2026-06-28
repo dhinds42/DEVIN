@@ -311,8 +311,8 @@ export default function BillingPage() {
           ) : subscriptions.map(s => (
             <div key={s.id} className="card p-4 flex items-center gap-4">
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-navy-900 text-sm">{(s as Record<string, unknown>).org_name as string ?? s.organization_id}</p>
-                <p className="text-xs text-navy-400">{(s as Record<string, unknown>).product?.name as string ?? s.product_id} · {fmtDate(s.created_at)}</p>
+                <p className="font-semibold text-navy-900 text-sm">{s.org_name ?? s.organization_id}</p>
+                <p className="text-xs text-navy-400">{(s as unknown as { product?: { name?: string } }).product?.name ?? s.product_id} · {fmtDate(s.created_at)}</p>
               </div>
               <div className="text-right flex-shrink-0">
                 <p className="font-bold text-navy-900 text-sm">{fmt(s.amount_cents, s.currency)}</p>
@@ -346,7 +346,7 @@ export default function BillingPage() {
                   : <AlertCircle size={16} className="text-slate-400" />}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-navy-900 text-sm">{(inv as Record<string, unknown>).org_name as string ?? 'Client'}</p>
+                <p className="font-semibold text-navy-900 text-sm">{inv.org_name ?? 'Client'}</p>
                 <p className="text-xs text-navy-400">{inv.description ?? inv.product_name ?? 'Invoice'} · {inv.invoice_number ?? fmtDate(inv.created_at)}</p>
               </div>
               <p className="font-bold text-navy-900 text-sm flex-shrink-0">{fmt(inv.amount_cents, inv.currency)}</p>

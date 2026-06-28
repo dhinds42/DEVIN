@@ -18,7 +18,7 @@ const TIER_STYLE: Record<string, { gradient: string; accent: string; iconColor: 
   monitoring:   { gradient: 'from-emerald-600 to-emerald-800', accent: 'border-emerald-300', iconColor: 'text-emerald-400' },
 };
 
-const TIER_ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const TIER_ICONS: Record<string, React.ComponentType<{ size?: number | string; className?: string }>> = {
   starter:      Shield,
   professional: Zap,
   enterprise:   Star,

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Truck, CheckCircle2, Circle, AlertCircle, Database, ChevronDown, ChevronUp, Shield, FileText } from 'lucide-react';
-import { useTransportationModes, useModeRequirements, useComplianceChecklists, type TransportationMode, type ModeRequirement, type ComplianceChecklist } from '../../hooks/useEngineData';
+import { useTransportationModes, useModeRequirements, useComplianceChecklists, type ModeRequirement, type ComplianceChecklist } from '../../hooks/useEngineData';
 
 // ─── Transportation Mode Renderer ─────────────────────────────────────────────
 
@@ -176,7 +176,7 @@ export function ComplianceChecklistRenderer({ modeId }: { modeId?: string }) {
 
   const toggle = (itemId: string) => setCompleted(prev => {
     const next = new Set(prev);
-    next.has(itemId) ? next.delete(itemId) : next.add(itemId);
+    if (next.has(itemId)) next.delete(itemId); else next.add(itemId);
     return next;
   });
 

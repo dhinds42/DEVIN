@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle, AlertOctagon, Bell, CheckCircle2, XCircle,
-  Clock, Shield, RefreshCw, Plus, Edit2, Trash2, X, Check,
-  Filter, Search, FileText, LayoutDashboard, Eye, EyeOff,
+  Clock, Shield, RefreshCw, Plus, Edit2, Trash2, X, Check, Search, FileText, LayoutDashboard, Eye, EyeOff,
   Flag, RotateCcw, Activity, Zap, Database, TrendingDown,
   Info, ChevronDown, ChevronUp, Settings,
 } from 'lucide-react';
@@ -540,8 +539,8 @@ function AnomalyLogTab({ logs, loading, onAcknowledge, onResolveRequest, onFalse
                         <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded capitalize">
                           {l.anomaly_type.replace(/_/g, ' ')}
                         </span>
-                        {l.report_flagged && <Flag size={11} className="text-orange-500" title="Flagged for report" />}
-                        {l.dashboard_flagged && <LayoutDashboard size={11} className="text-blue-500" title="Dashboard flag" />}
+                        {l.report_flagged && <span title="Flagged for report"><Flag size={11} className="text-orange-500" /></span>}
+                        {l.dashboard_flagged && <span title="Dashboard flag"><LayoutDashboard size={11} className="text-blue-500" /></span>}
                       </div>
                       <p className="text-[10px] text-slate-400 mt-0.5">
                         {timeAgo(l.timestamp)}

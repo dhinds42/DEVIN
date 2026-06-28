@@ -21,7 +21,7 @@ const WORKFLOW_STEPS = [
 export default function IRSSOIImportDashboardPage() {
   const navigate = useNavigate();
   const { facts, stats, loading, insert, refresh } = useSOIFinancialFacts(500);
-  const { uploading, processFile, lastResult } = useSOICSVUpload(insert);
+  const { processFile, lastResult } = useSOICSVUpload(insert);
   const { rules } = useDetectionRules();
   const { result: detectionResult, detectFile, reset: resetDetection } = useFileDetector(rules);
   const [dragging, setDragging] = useState(false);

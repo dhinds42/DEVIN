@@ -354,7 +354,7 @@ function ReviewQueueTab() {
   }, [queue, filter, search]);
 
   const toggleSelect = (id: string) => {
-    setSelected(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
+    setSelected(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   };
 
   const handlePromote = async (assignment: PromoteAssignment) => {
@@ -372,10 +372,10 @@ function ReviewQueueTab() {
     if (!actionTarget) return;
     try {
       if (actionTarget.mode === 'reject') {
-        await rejectRecord(actionTarget.id, reason);
+        await rejectRecord(actionTarget.record.id, reason);
         showToast('Record rejected and archived', 'success');
       } else {
-        await sendBackToExtraction(actionTarget.id, reason);
+        await sendBackToExtraction(actionTarget.record.id, reason);
         showToast('Record sent back for re-extraction', 'success');
       }
       setActionTarget(null);

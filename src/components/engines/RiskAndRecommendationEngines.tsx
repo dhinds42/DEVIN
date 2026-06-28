@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, Shield, AlertCircle, Info, CheckCircle2, Database, ChevronDown, ChevronUp } from 'lucide-react';
+import { AlertTriangle, AlertCircle, Info, CheckCircle2, Database, ChevronDown, ChevronUp } from 'lucide-react';
 import { useRiskRules, useRecommendationLibrary, type RiskRule, type RecommendationEntry } from '../../hooks/useEngineData';
 
 // ─── Risk Evaluator ────────────────────────────────────────────────────────────

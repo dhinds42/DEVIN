@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   FileText, Cpu, CheckCircle2, XCircle, Clock, AlertTriangle,
-  RefreshCw, ChevronDown, ChevronUp, Play, ThumbsUp, BarChart2,
+  RefreshCw, ChevronDown, ChevronUp, ThumbsUp, BarChart2,
   Search, Filter, Zap,
 } from 'lucide-react';
 import { useDocumentExtraction } from '../../hooks/useDocumentExtraction';
@@ -91,7 +91,7 @@ function JobDetail({ job, onApprove }: { job: ExtractionJob; onApprove: () => vo
   return (
     <div className="border-t border-navy-100 px-5 pb-5 pt-4 space-y-4 bg-navy-50/30">
       {/* Summary */}
-      {extracted?.summary && (
+      {!!extracted?.summary && (
         <p className="text-sm text-navy-700 italic">{String(extracted.summary)}</p>
       )}
 
@@ -172,7 +172,7 @@ function JobDetail({ job, onApprove }: { job: ExtractionJob; onApprove: () => vo
       )}
 
       {/* Notes */}
-      {extracted?.extraction_notes && (
+      {!!extracted?.extraction_notes && (
         <p className="text-xs text-navy-500 italic">{String(extracted.extraction_notes)}</p>
       )}
 
@@ -312,7 +312,6 @@ function StatsBar({ documents }: { documents: ExtractionDocument[] }) {
   const total    = documents.length;
   const extracted = documents.filter(d => d.ai_status === 'complete').length;
   const pending   = documents.filter(d => d.ai_status === 'pending').length;
-  const failed    = documents.filter(d => d.ai_status === 'failed').length;
   const totalMetrics = documents.reduce((s, d) => s + (d.extraction_metrics_count ?? 0), 0);
 
   return (

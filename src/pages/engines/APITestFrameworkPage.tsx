@@ -1,21 +1,124 @@
 import { useState, useMemo } from 'react';
+import type { ReactNode } from 'react';
 import {
   FlaskConical, BarChart2, AlertTriangle, Bell,
   Play, RefreshCw, ChevronDown, ChevronRight,
   CheckCircle, XCircle, AlertCircle, Clock, X,
-  TrendingUp, DollarSign, Zap, Filter, Eye,
+  TrendingUp, DollarSign, Zap, Eye,
   ArrowRight, ShieldAlert, Layers,
 } from 'lucide-react';
 import {
-  PageWrapper, SectionHeader, StatCard, DataTable, EmptyState,
-  TabNav, SearchInput,
+  PageWrapper, SearchInput,
 } from '../../components/benchmark/BenchmarkShared';
 import {
   useTestResults, useUsageTracking, useAPIErrorLog, useAPIAlerts,
-  type TestResult, type UsageTracking, type APIErrorLog,
+  type TestResult,
 } from '../../hooks/useAPITestFramework';
 import { useAPIKeyManager } from '../../hooks/useAPIKeyManager';
 import { Link } from 'react-router-dom';
+
+// ── Local UI primitives ───────────────────────────────────────────────────────
+
+type StatColor = 'primary' | 'success' | 'warning' | 'error';
+
+function StatCard({ label, value, icon, color = 'primary' }: { label: string; value: string | number; icon: ReactNode; color?: StatColor }) {
+  const cls: Record<StatColor, string> = {
+    primary: 'bg-primary-100 text-primary-600',
+    success: 'bg-success-100 text-success-600',
+    warning: 'bg-warning-100 text-warning-600',
+    error:   'bg-error-100 text-error-600',
+  };
+  return (
+    <div className="card p-5">
+      <div className="flex items-center gap-3">
+        <div className={`p-2.5 rounded-lg ${cls[color]}`}>{icon}</div>
+        <div>
+          <p className="text-2xl font-bold text-navy-900">{value}</p>
+          <p className="text-sm font-medium text-navy-500">{label}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+interface Column<T> {
+  key: string;
+  label: string;
+  render?: (row: T) => ReactNode;
+}
+
+function DataTable<T>({ columns, rows, loading, empty }: { columns: Column<T>[]; rows: T[]; loading?: boolean; empty?: ReactNode }) {
+  if (loading) return <div className="p-8 text-center text-navy-400 text-sm">Loading…</div>;
+  if (rows.length === 0) return <>{empty}</>;
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="bg-navy-50 border-b border-navy-100">
+            {columns.map(c => (
+              <th key={c.key} className="px-4 py-3 text-left text-xs font-semibold text-navy-500 uppercase tracking-wider">{c.label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-navy-50 bg-white">
+          {rows.map((row, i) => (
+            <tr key={i} className="hover:bg-navy-50/40 transition-colors">
+              {columns.map(c => (
+                <td key={c.key} className="px-4 py-3">
+                  {c.render ? c.render(row) : ((row as Record<string, unknown>)[c.key] as ReactNode)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function EmptyState({ icon, title, message }: { icon: ReactNode; title: string; message: string }) {
+  return (
+    <div className="text-center py-16">
+      <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-navy-100 text-navy-400 mb-4">{icon}</div>
+      <h3 className="text-base font-semibold text-navy-800">{title}</h3>
+      <p className="text-sm text-navy-500 mt-1 max-w-sm mx-auto">{message}</p>
+    </div>
+  );
+}
+
+function SectionHeader({ title, subtitle, icon }: { title: string; subtitle?: string; icon?: ReactNode }) {
+  return (
+    <div className="flex items-start gap-3 mb-2">
+      {icon && <div className="w-10 h-10 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center shrink-0">{icon}</div>}
+      <div>
+        <h1 className="text-2xl font-bold text-navy-900">{title}</h1>
+        {subtitle && <p className="text-navy-500 mt-1 text-sm">{subtitle}</p>}
+      </div>
+    </div>
+  );
+}
+
+interface TabDef {
+  id: string;
+  label: string;
+  icon?: ReactNode;
+}
+
+function TabNav({ tabs, activeTab, onTabChange }: { tabs: TabDef[]; activeTab: string; onTabChange: (id: string) => void }) {
+  return (
+    <div className="flex gap-1 bg-navy-100 p-1 rounded-lg w-fit">
+      {tabs.map(t => (
+        <button
+          key={t.id}
+          onClick={() => onTabChange(t.id)}
+          className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === t.id ? 'bg-white text-navy-900 shadow-sm' : 'text-navy-500 hover:text-navy-700'}`}
+        >
+          {t.icon}{t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -132,13 +235,13 @@ function RunResultModal({ result, onClose }: { result: Record<string, unknown>; 
               </div>
             ))}
           </div>
-          {result.error_message && (
+          {!!result.error_message && (
             <div className="p-3 bg-error-50 border border-error-200 rounded-lg">
               <div className="text-xs font-semibold text-error-700 mb-1">Error</div>
               <pre className="text-xs text-error-800 whitespace-pre-wrap font-mono">{String(result.error_message)}</pre>
             </div>
           )}
-          {result.sample_response && (
+          {!!result.sample_response && (
             <div>
               <div className="text-xs font-semibold text-navy-600 mb-2">Sample Response</div>
               <pre className="text-xs bg-slate-900 text-green-300 p-4 rounded-xl overflow-auto max-h-64 font-mono leading-relaxed">

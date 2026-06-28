@@ -39,8 +39,8 @@ export default function ClientProfilePage() {
       setSaveSuccess(true);
       setEditing(false);
       setTimeout(() => setSaveSuccess(false), 3000);
-    } catch (err: any) {
-      setSaveError(err.message ?? 'Failed to save.');
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Failed to save.');
     } finally {
       setSaving(false);
     }
@@ -57,8 +57,8 @@ export default function ClientProfilePage() {
       setPw({ next: '', confirm: '' });
       setPwSection(false);
       setTimeout(() => setPwSuccess(false), 3000);
-    } catch (err: any) {
-      setPwError(err.message ?? 'Failed to update password.');
+    } catch (err) {
+      setPwError(err instanceof Error ? err.message : 'Failed to update password.');
     } finally {
       setPwSaving(false);
     }

@@ -117,7 +117,7 @@ function SectionedDashboard({
 
 // ─── Main renderer ─────────────────────────────────────────────────────────────
 
-export function DashboardRenderer({ role = 'client', modeId }: { role?: string; modeId?: string }) {
+export function DashboardRenderer({ role = 'client' }: { role?: string; modeId?: string }) {
   const { widgets, layouts, loading } = useDashboardWidgets(role);
 
   const defaultLayout = layouts.find((l: DashboardLayout) => l.is_default && l.role === role) ?? layouts[0];
@@ -129,7 +129,7 @@ export function DashboardRenderer({ role = 'client', modeId }: { role?: string; 
 
   // Parse sections from layout JSON if available
   const layoutSections: LayoutSection[] | null =
-    defaultLayout?.layout?.sections ?? null;
+    (defaultLayout?.layout as { sections?: LayoutSection[] } | null)?.sections ?? null;
 
   if (loading) {
     return (

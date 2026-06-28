@@ -1,10 +1,10 @@
 import { useState, useMemo } from 'react';
 import {
   Cpu, RefreshCw, CheckCircle2, XCircle, AlertTriangle, Clock,
-  Activity, Database, Calendar, BarChart2, Settings, Play, RotateCcw,
-  Plus, X, ChevronDown, ChevronUp, Filter, Search, DollarSign,
-  Wifi, WifiOff, Shield, Key, Globe, Zap, TrendingUp, Check,
-  Eye, EyeOff, Edit2, Save,
+  Activity, Database, Calendar, BarChart2, Play, RotateCcw,
+  Plus, X, ChevronDown, ChevronUp, Search, DollarSign,
+  Wifi, Shield, Key, Globe, Zap, TrendingUp,
+  Eye, EyeOff, Save,
 } from 'lucide-react';
 import { useAPISourceCatalog, type APISource } from '../../hooks/useAPISourceCatalog';
 import { PageWrapper, StatCard } from '../../components/benchmark/BenchmarkShared';
@@ -213,7 +213,7 @@ function AddSourceModal({ onClose, onSave, saving }: AddSourceModalProps) {
 // ── Catalog Tab ───────────────────────────────────────────────────────────────
 
 function CatalogTab({
-  sources, loading, saving, onTest, onSync, onToggle, onCreate, onUpdate, testing, syncing,
+  sources, loading, saving, onTest, onSync, onToggle, onCreate, testing, syncing,
 }: {
   sources: APISource[];
   loading: boolean;
@@ -488,7 +488,7 @@ function CatalogTab({
 // ── Health Monitor Tab ────────────────────────────────────────────────────────
 
 function HealthMonitorTab({
-  sources, onTest, onRetry, testing, syncing,
+  sources, onTest, onRetry, testing,
 }: {
   sources: APISource[];
   onTest: (id: string) => Promise<{ ok: boolean; message: string; durationMs: number }>;
@@ -831,7 +831,7 @@ export default function APISourceIngestionPage() {
     sources, logs, loading, saving,
     create, update, toggleActive,
     testSource, syncSource, retryFailed,
-    logsForSource, usageSummary, refresh,
+    usageSummary, refresh,
   } = useAPISourceCatalog();
 
   const [activeTab, setActiveTab] = useState<TabId>('catalog');

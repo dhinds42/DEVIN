@@ -1,0 +1,37 @@
+modules = ["nodejs-20"]
+run = "npm run dev"
+hidden = [".config", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+# Vite dev server binds to 0.0.0.0 so Replit's web preview can reach it.
+HOST = "0.0.0.0"
+
+[gitHubImport]
+requiredFiles = [".replit", "package.json"]
+
+# ── Local/dev port mapping (npm run dev → Vite on 5173) ──────────────────────
+[[ports]]
+localPort = 5173
+externalPort = 80
+
+# ── Production deployment (Build & Run) ──────────────────────────────────────
+# Builds the static bundle, then serves it with `vite preview`, which provides
+# SPA history-fallback routing. The preview server reads $PORT (see vite.config.ts).
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["npm", "run", "preview"]
+
+[workflows]
+runButton = "Dev Server"
+
+[[workflows.workflow]]
+name = "Dev Server"
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm install && npm run dev"

@@ -495,7 +495,6 @@ function DomainSummary({ indicators }: { indicators: Indicator[] }) {
 
 // ── Page ──────────────────────────────────────────────────────
 
-type ViewMode = 'table' | 'domain';
 
 export default function IndicatorDictionaryPage() {
   const { indicators, loading, saving, create, update, deactivate, refresh } = useIndicatorDictionary();
@@ -503,7 +502,6 @@ export default function IndicatorDictionaryPage() {
   const [domainFilter, setDomainFilter] = useState('');
   const [dirFilter, setDirFilter] = useState('');
   const [grainFilter, setGrainFilter] = useState('');
-  const [viewMode, setViewMode] = useState<ViewMode>('table');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [modal, setModal] = useState<Partial<Indicator> | null>(null);
   const [deactivating, setDeactivating] = useState<string | null>(null);

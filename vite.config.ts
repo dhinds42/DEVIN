@@ -3,6 +3,14 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  server: {
+    host: true,
+    port: 5173,
+  },
+  preview: {
+    host: true,
+    port: Number(process.env.PORT) || 4173,
+  },
   build: {
     // Raise warning threshold — pages legitimately exceed 500 kB before gzip
     chunkSizeWarningLimit: 600,

@@ -10,11 +10,6 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, Cell, ResponsiveContainer } from 
 const BAR_COLORS = (score: number) =>
   score >= 80 ? '#059669' : score >= 60 ? '#0284c7' : score >= 40 ? '#d97706' : '#dc2626';
 
-const SEV_CLS = {
-  critical: 'text-red-700 bg-red-50 border-red-200',
-  warning:  'text-amber-700 bg-amber-50 border-amber-200',
-  info:     'text-blue-700 bg-blue-50 border-blue-200',
-} as const;
 
 export default function DataQualityEnginePage() {
   const { profile } = useAuth();
@@ -24,7 +19,7 @@ export default function DataQualityEnginePage() {
   const toggleSection = (key: string) => {
     setExpandedSections(prev => {
       const next = new Set(prev);
-      next.has(key) ? next.delete(key) : next.add(key);
+      if (next.has(key)) next.delete(key); else next.add(key);
       return next;
     });
   };
@@ -111,7 +106,7 @@ export default function DataQualityEnginePage() {
                 <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: '#64748b' }} />
                 <Tooltip
                   contentStyle={{ fontSize: 12, borderRadius: 8 }}
-                  formatter={(value: number, _, props) => [`${value}%`, props.payload.full]}
+                  formatter={(value, _name, item) => [`${value}%`, (item?.payload as { full?: string })?.full]}
                 />
                 <Bar dataKey="score" radius={[4, 4, 0, 0]}>
                   {chartData.map((entry, i) => (

@@ -72,7 +72,7 @@ export default function BenchmarkSourcesPage() {
       name: src.name,
       code: src.code,
       description: src.description ?? '',
-      source_type: (src as any).source_type ?? 'api',
+      source_type: (src as { source_type?: string }).source_type ?? 'api',
       api_base_url: src.api_base_url ?? '',
       api_key_env: src.api_key_env ?? '',
       refresh_frequency: src.refresh_frequency,
@@ -105,8 +105,8 @@ export default function BenchmarkSourcesPage() {
         await createSource(payload);
       }
       setModalOpen(false);
-    } catch (err: any) {
-      setError(err.message ?? 'Failed to save source.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to save source.');
     } finally {
       setSaving(false);
     }
@@ -223,7 +223,7 @@ export default function BenchmarkSourcesPage() {
                 </span>
               </td>
               <td className="px-6 py-4">
-                <SourceTypeBadge type={(source as any).source_type ?? 'api'} />
+                <SourceTypeBadge type={(source as { source_type?: string }).source_type ?? 'api'} />
               </td>
               <td className="px-6 py-4 text-navy-600 text-xs capitalize">
                 {source.refresh_frequency}

@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, ClipboardList, FolderOpen, BarChart3,
   CreditCard, User, Settings, LogOut, Menu, X, Bell,
-  ChevronDown, Building2, Calendar, Target, TrendingUp,
+  ChevronDown, Building2, Target, TrendingUp,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useOrganization } from '../../hooks/useOrganization';

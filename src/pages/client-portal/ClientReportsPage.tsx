@@ -1,6 +1,6 @@
 import {
   BarChart3, TrendingUp, AlertTriangle, CheckCircle2,
-  Download, FileText, Activity, Target, ArrowRight,
+  Download, Activity, Target,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {

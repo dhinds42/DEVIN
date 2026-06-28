@@ -244,7 +244,7 @@ export default function BenchmarkComparisonPage() {
                 </div>
                 <div className="flex-1">
                   <div className="flex justify-between text-xs text-navy-500 mb-1">
-                    <span>{(d as Record<string,unknown>).peer_group_name ? 'Peer Group Median' : 'Industry Benchmark'}</span><span className="font-bold text-navy-700">{benchmark}</span>
+                    <span>{(d as unknown as Record<string,unknown>).peer_group_name ? 'Peer Group Median' : 'Industry Benchmark'}</span><span className="font-bold text-navy-700">{benchmark}</span>
                   </div>
                   <div className="w-full bg-navy-100 rounded-full h-3 relative mb-3">
                     <div className="h-3 rounded-full bg-navy-300 absolute top-0 left-0" style={{ width: `${benchmark ?? 0}%` }}/>
@@ -261,7 +261,7 @@ export default function BenchmarkComparisonPage() {
               <div className="border-l border-navy-100 pl-6 flex flex-col justify-center space-y-2">
                 <div>
                   <p className="text-3xl font-black text-navy-800">{d.overall_percentile}<span className="text-base font-semibold text-navy-400">th</span></p>
-                  <p className="text-xs text-navy-500">{(d as Record<string,unknown>).peer_group_name ? 'Peer Group Percentile' : 'Industry Percentile'}</p>
+                  <p className="text-xs text-navy-500">{(d as unknown as Record<string,unknown>).peer_group_name ? 'Peer Group Percentile' : 'Industry Percentile'}</p>
                 </div>
                 <p className="text-sm text-navy-600 italic leading-relaxed">{d.priority_impact_summary}</p>
               </div>
@@ -270,7 +270,7 @@ export default function BenchmarkComparisonPage() {
 
           {/* Peer Group Context Banner */}
           {(() => {
-            const cd = d as Record<string, unknown>;
+            const cd = d as unknown as Record<string, unknown>;
             const pgName = cd.peer_group_name as string | null;
             const pgCtx = cd.peer_group_context as string | null;
             if (pgName) {

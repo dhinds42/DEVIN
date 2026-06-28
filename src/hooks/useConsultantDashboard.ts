@@ -82,7 +82,7 @@ interface UseConsultantDashboard {
   loading: boolean;
   refetch: () => void;
   triggerAIAnalysis: (assessmentId: string, orgId: string) => Promise<void>;
-  generateReport: (assessmentId: string, orgId: string, reportType: string) => Promise<void>;
+  generateReport: (assessmentId: string, orgId: string, reportType?: string) => Promise<void>;
   approveReport: (reportId: string) => Promise<void>;
   markReviewed: (assessmentId: string) => Promise<void>;
 }

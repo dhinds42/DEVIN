@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Key, Shield, Terminal, Activity, BarChart2, AlertTriangle, Clock,
+  Key, Shield, BarChart2, AlertTriangle, Clock,
   Plus, RefreshCw, X, Eye, EyeOff, RotateCcw, Power, Play,
   CheckCircle, XCircle, AlertCircle, Wifi, WifiOff,
   ChevronDown, ChevronRight, Edit2, Trash2, ArrowRight, Lock,
@@ -290,7 +290,7 @@ function ScheduleModal({ initial, keys, onSave, onClose, saving }: {
 // ── Tab 1: API Key Vault ──────────────────────────────────────────────────────
 
 function VaultTab() {
-  const { keys, loading, saving, stats, create, update, revoke, markRotated, testKey, reload } = useAPIKeyManager();
+  const { keys, loading, saving, stats, create, update, revoke, testKey, reload } = useAPIKeyManager();
   const [search, setSearch] = useState('');
   const [envFilter, setEnvFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
@@ -298,7 +298,7 @@ function VaultTab() {
   const [confirming, setConfirming] = useState<string | null>(null);
 
   const filtered = keys.filter(k =>
-    (!search || k.source_name.toLowerCase().includes(search.toLowerCase()) || k.provider_name.toLowerCase().includes(search.toLowerCase())) &&
+    (!search || (k.source_name ?? '').toLowerCase().includes(search.toLowerCase()) || k.provider_name.toLowerCase().includes(search.toLowerCase())) &&
     (!envFilter || k.environment === envFilter) &&
     (!statusFilter || k.status === statusFilter)
   );
@@ -308,7 +308,8 @@ function VaultTab() {
       const { id, ...rest } = payload;
       await update(id, rest);
     } else {
-      await create(payload);
+      const { api_key_encrypted, ...rest } = payload;
+      await create(rest, api_key_encrypted);
     }
     setModal(null);
   };
@@ -386,7 +387,7 @@ function VaultTab() {
               <td className="px-6 py-3">
                 <div className="flex gap-1">
                   <button onClick={() => testKey(k.id)} title="Test" className="p-1.5 hover:bg-primary-50 rounded text-navy-400 hover:text-primary-600"><Play size={12} /></button>
-                  <button onClick={() => markRotated(k.id)} title="Mark rotated" className="p-1.5 hover:bg-success-50 rounded text-navy-400 hover:text-success-600"><RotateCcw size={12} /></button>
+                  <button onClick={() => update(k.id, { last_rotated_at: new Date().toISOString() })} title="Mark rotated" className="p-1.5 hover:bg-success-50 rounded text-navy-400 hover:text-success-600"><RotateCcw size={12} /></button>
                   <button onClick={() => setModal(k)} title="Edit" className="p-1.5 hover:bg-navy-50 rounded text-navy-400 hover:text-navy-700"><Edit2 size={12} /></button>
                   {k.status !== 'revoked' && (
                     <button onClick={() => setConfirming(k.id)} title="Revoke" className="p-1.5 hover:bg-error-50 rounded text-navy-400 hover:text-error-600"><Power size={12} /></button>

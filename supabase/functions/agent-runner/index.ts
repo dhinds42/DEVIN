@@ -1,5 +1,4 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { requireAuth, isUUID, jsonError } from "../_shared/auth.ts";
 
@@ -124,7 +123,7 @@ Deno.serve(async (req: Request) => {
           {
             type: "text",
             text: agent.system_prompt,
-            // @ts-ignore — cache_control is supported
+            // @ts-expect-error — cache_control is supported
             cache_control: { type: "ephemeral" },
           },
         ],

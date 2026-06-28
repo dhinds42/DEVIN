@@ -10,11 +10,10 @@ export default function CheckoutSuccessPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const intentId = searchParams.get('intent');
-  const sessionId = searchParams.get('session_id');
   const simulated = searchParams.get('simulated') === 'true';
 
   const [stage, setStage] = useState<Stage>('loading');
-  const [intent, setIntent] = useState<PaymentIntent | null>(null);
+  const [, setIntent] = useState<PaymentIntent | null>(null);
   const [productName, setProductName] = useState('');
   const pollingRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

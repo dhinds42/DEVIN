@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   BookOpen, Plus, X, Search, Filter, ToggleLeft, ToggleRight, Trash2,
-  ChevronDown, ChevronRight, FileText, Database, CheckCircle, AlertCircle,
+  ChevronDown, ChevronRight, Database, CheckCircle, AlertCircle,
   Tag, Calendar, TrendingUp, Globe, Edit2,
 } from 'lucide-react';
 import {
@@ -186,7 +186,7 @@ export default function SourceLibraryPage() {
 
   const toggleGroup = (g: string) => setCollapsedGroups(prev => {
     const next = new Set(prev);
-    next.has(g) ? next.delete(g) : next.add(g);
+    if (next.has(g)) next.delete(g); else next.add(g);
     return next;
   });
 

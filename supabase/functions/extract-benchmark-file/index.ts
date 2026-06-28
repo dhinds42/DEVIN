@@ -121,16 +121,16 @@ const COLUMN_PATTERNS: Record<keyof Omit<ColumnMap, "sheetName" | "confidence" |
 };
 
 function scoreHeader(header: string, patterns: string[]): number {
-  const h = header.toLowerCase().replace(/[\s_\-\.]+/g, "");
+  const h = header.toLowerCase().replace(/[\s_.-]+/g, "");
   for (const p of patterns) {
-    const norm = p.toLowerCase().replace(/[\s_\-\.]+/g, "");
+    const norm = p.toLowerCase().replace(/[\s_.-]+/g, "");
     if (h === norm) return 1.0;
     if (h === norm.slice(0, -1) || norm === h.slice(0, -1)) return 0.9;
     if (h.includes(norm) || norm.includes(h)) return 0.75;
   }
-  const hWords = header.toLowerCase().split(/[\s_\-\.]+/).filter(Boolean);
+  const hWords = header.toLowerCase().split(/[\s_.-]+/).filter(Boolean);
   const bestOverlap = patterns.reduce((best, p) => {
-    const pWords = p.toLowerCase().split(/[\s_\-\.]+/).filter(Boolean);
+    const pWords = p.toLowerCase().split(/[\s_.-]+/).filter(Boolean);
     const overlap = hWords.filter(w => pWords.some(pw => pw.includes(w) || w.includes(pw))).length;
     return Math.max(best, overlap / Math.max(hWords.length, pWords.length));
   }, 0);
@@ -301,7 +301,7 @@ Return ONLY a JSON array — no explanation, no markdown.`;
         {
           type: "text",
           text: agent.system_prompt,
-          // @ts-ignore
+          // @ts-expect-error cache_control is supported
           cache_control: { type: "ephemeral" },
         },
       ],

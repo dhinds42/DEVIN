@@ -1,8 +1,7 @@
 import { useState, useMemo } from 'react';
 import {
-  Users, Plus, ChevronDown, ChevronRight, Edit2, Power, Trash2,
-  CheckCircle2, X, Save, BarChart3, Search, Layers, TrendingUp,
-  TrendingDown, Info, Play, RefreshCw, AlertTriangle, Activity,
+  Users, Plus, ChevronDown, ChevronRight, Edit2, Power, Trash2, X, Save, BarChart3, Search, Layers, TrendingUp,
+  TrendingDown, Info, Play, RefreshCw, Activity,
   Target, Zap, GitBranch, ArrowRight, Minus,
 } from 'lucide-react';
 import {

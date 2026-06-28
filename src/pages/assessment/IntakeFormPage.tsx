@@ -5,10 +5,9 @@ import {
   Users, Cpu, Star, TrendingUp, Crown, Shield, Clock, AlertCircle,
   ChevronLeft, ChevronRight,
 } from 'lucide-react';
-import { INTAKE_SECTIONS, isSectionComplete, type SectionData } from './intakeDefinitions';
+import { INTAKE_SECTIONS, type SectionData } from './intakeDefinitions';
 import { useIntakeForm } from '../../hooks/useIntakeForm';
 import QuestionField from '../../components/intake/QuestionField';
-import { TRANSPORTATION_MODE_LABELS, type TransportationMode } from '../../types';
 
 const SECTION_ICONS = [
   Building2, DollarSign, Settings, Truck, ShieldCheck,

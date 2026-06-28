@@ -1,10 +1,10 @@
 import { useState, useMemo } from 'react';
 import {
   Key, Plus, RefreshCw, X, AlertTriangle, CheckCircle2,
-  XCircle, RotateCcw, Shield, Eye, EyeOff, Lock,
-  Clock, Activity, Search, ChevronDown, ChevronUp,
-  Calendar, Database, Wifi, Save, Copy, Check,
-  ShieldCheck, ShieldOff, Zap,
+  XCircle, RotateCcw, Eye, EyeOff, Lock,
+  Clock, Search, ChevronDown, ChevronUp,
+  Calendar, Wifi, Save, Copy, Check,
+  ShieldCheck, ShieldOff,
 } from 'lucide-react';
 import { useAPIKeyManager, type APIKey } from '../../hooks/useAPIKeyManager';
 import { PageWrapper, StatCard } from '../../components/benchmark/BenchmarkShared';
@@ -498,7 +498,7 @@ export default function APIKeyVaultPage() {
   const [rotateKey, setRotateKey] = useState<APIKey | null>(null);
   const [revokeKey, setRevokeKey] = useState<APIKey | null>(null);
   const [testing, setTesting] = useState<string | null>(null);
-  const [testResults, setTestResults] = useState<Record<string, { status: string; message: string }>>({});
+  const [, setTestResults] = useState<Record<string, { status: string; message: string }>>({});
 
   const handleTest = async (id: string) => {
     setTesting(id);
@@ -529,10 +529,6 @@ export default function APIKeyVaultPage() {
     const days = daysUntil(k.expiration_date);
     return k.status === 'active' && days !== null && days >= 0 && days <= 30;
   });
-  const rotationDue = keys.filter(k =>
-    k.status === 'active' && k.rotation_interval_days && k.last_rotated_at &&
-    (new Date(k.last_rotated_at).getTime() + k.rotation_interval_days * 86400000) <= Date.now() + 14 * 86400000
-  );
 
   const TABS: { id: TabId; label: string; icon: React.ElementType; badge?: number }[] = [
     { id: 'vault',    label: 'Key Vault',        icon: Lock },

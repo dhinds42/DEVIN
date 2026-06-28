@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Cpu, FileUp, Inbox, CheckCircle2, ShieldCheck,
   BarChart2, FileText, Clock, Upload, RefreshCw, AlertTriangle,
-  CheckCircle, XCircle, Activity, Database, ArrowRight, ExternalLink,
+  CheckCircle, XCircle, Activity, ArrowRight, ExternalLink,
   TrendingUp, Filter, ChevronRight,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
@@ -857,7 +857,6 @@ function BenchmarkHistoryTab() {
 
 export default function BenchmarkImportCenterPage() {
   const [activeTab, setActiveTab] = useState<TabId>('dashboard');
-  const active = TABS.find(t => t.id === activeTab)!;
 
   return (
     <PageWrapper>

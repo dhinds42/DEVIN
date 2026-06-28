@@ -1,5 +1,4 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
 import { requireAuth, requireStaff, verifyAssessmentOwnership, isUUID, jsonError } from "../_shared/auth.ts";
 
 const corsHeaders = {

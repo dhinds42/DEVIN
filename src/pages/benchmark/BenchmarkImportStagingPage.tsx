@@ -1,8 +1,7 @@
-import { useState, useMemo, useCallback, useRef } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import {
   Database, CheckCircle, XCircle, Clock, AlertTriangle,
-  RefreshCw, Eye, Download, BarChart2, Layers, Shield,
-  Plus, X, Flag, TrendingUp, Search, CheckCircle2,
+  RefreshCw, Eye, Layers, Shield, X, Flag, TrendingUp, Search,
   ArrowRight, Edit3, Save, UploadCloud, FileCheck,
   ChevronDown, ChevronRight, Inbox,
 } from 'lucide-react';
@@ -273,7 +272,6 @@ function StagingQueueTab() {
   const [filterConf, setFilterConf] = useState('all');
   const [batchWorking, setBatchWorking] = useState(false);
 
-  const sources = useMemo(() => [...new Set(records.map(r => r.source_name))].sort(), [records]);
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
@@ -292,7 +290,7 @@ function StagingQueueTab() {
   const pendingFiltered = filtered.filter(r => r.staging_status === 'pending');
 
   const toggleSelect = (id: string) => setSelectedIds(prev => {
-    const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n;
+    const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n;
   });
 
   const toggleAll = () => {
@@ -457,7 +455,7 @@ function StagingQueueTab() {
 // ── By Source Tab ─────────────────────────────────────────────────────────────
 
 function BySourceTab() {
-  const { grouped, approve, batchApprove } = useBenchmarkImportStaging();
+  const { grouped, batchApprove } = useBenchmarkImportStaging();
   const [expanded, setExpanded] = useState<string | null>(null);
   const [working, setWorking] = useState<string | null>(null);
 

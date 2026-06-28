@@ -3,7 +3,7 @@ import {
   GitBranch, CheckCircle, XCircle, Clock, AlertTriangle,
   RefreshCw, Play, Eye, ChevronDown, ChevronRight,
   ArrowRight, BarChart2, Shield, Database, FileText,
-  ThumbsUp, ThumbsDown, Layers, Zap, Upload, Archive,
+  ThumbsUp, ThumbsDown, Zap, Upload, Archive,
   TrendingUp, Plus, X, Activity, List, ChevronUp,
 } from 'lucide-react';
 import {
@@ -201,10 +201,10 @@ function RejectWorkflowModal({ workflow, onConfirm, onClose }: {
 
 // ── Workflow Row with expandable steps ────────────────────────────────────────
 
-function WorkflowRow({ workflow, onAdvance, onFail, onStart, onApprove, onReject }: {
+function WorkflowRow({ workflow, onAdvance, onStart, onApprove, onReject }: {
   workflow: IngestionWorkflow;
   onAdvance: (id: string, step: number) => void;
-  onFail: (id: string, step: number) => void;
+  onFail: (id: string, step: number, errorMessage: string) => void;
   onStart: (id: string, step: number) => void;
   onApprove: (id: string) => void;
   onReject: (w: IngestionWorkflow) => void;
@@ -704,7 +704,7 @@ function StagingTab() {
   }, [records, filter, search]);
 
   const toggleSelect = (id: string) => {
-    setSelected(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
+    setSelected(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   };
 
   return (
@@ -763,7 +763,7 @@ function StagingTab() {
             <thead className="bg-navy-50 border-b border-navy-100">
               <tr>
                 <th className="px-4 py-3">
-                  <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={() => { selected.size === filtered.length ? setSelected(new Set()) : setSelected(new Set(filtered.map(r => r.id))); }} className="rounded" />
+                  <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={() => { if (selected.size === filtered.length) setSelected(new Set()); else setSelected(new Set(filtered.map(r => r.id))); }} className="rounded" />
                 </th>
                 <th className="text-left px-4 py-3 text-xs font-semibold text-navy-600">Metric</th>
                 <th className="text-left px-4 py-3 text-xs font-semibold text-navy-600">Source</th>

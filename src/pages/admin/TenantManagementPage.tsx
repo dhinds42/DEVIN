@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import {
-  Building2, Users, Plus, Edit2, ChevronDown, ChevronRight,
-  CheckCircle2, XCircle, AlertTriangle, Database, GitBranch,
-  RefreshCw, Shield,
+  Building2, Plus, Edit2, ChevronDown, ChevronRight, Shield,
 } from 'lucide-react';
 import {
   useTenants, useEntities,
@@ -44,7 +42,7 @@ export default function TenantManagementPage() {
   const [error, setError] = useState('');
 
   const toggleTable = (t: string) =>
-    setExpandedTable(prev => { const s = new Set(prev); s.has(t) ? s.delete(t) : s.add(t); return s; });
+    setExpandedTable(prev => { const s = new Set(prev); if (s.has(t)) s.delete(t); else s.add(t); return s; });
 
   const openAdd = () => setModal({ open: true, mode: 'add', data: { ...EMPTY_TENANT } });
   const openEdit = (t: TBHITenant) => setModal({ open: true, mode: 'edit', data: { ...t } });

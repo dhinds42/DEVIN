@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import {
   Database, Plus, Edit2, Search, ChevronDown, ChevronRight,
-  AlertCircle, ToggleLeft, ToggleRight,
+  AlertCircle,
 } from 'lucide-react';
 import { useMetricCatalog, type MetricCatalogEntry } from '../../hooks/useTenantManagement';
 
@@ -43,7 +43,7 @@ export default function MetricCatalogPage() {
   }, {}), [filtered, groups]);
 
   const toggleGroup = (g: string) =>
-    setExpandedGroups(prev => { const s = new Set(prev); s.has(g) ? s.delete(g) : s.add(g); return s; });
+    setExpandedGroups(prev => { const s = new Set(prev); if (s.has(g)) s.delete(g); else s.add(g); return s; });
 
   const openAdd = () => setModal({ open: true, mode: 'add', data: { ...EMPTY } });
   const openEdit = (m: MetricCatalogEntry) => setModal({ open: true, mode: 'edit', data: { ...m } });

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, FileText, BarChart3, Shield, TrendingUp, DollarSign, Truck, ChevronRight, Zap, AlertTriangle } from 'lucide-react';
+import { X, FileText, BarChart3, Shield, DollarSign, Truck, ChevronRight, Zap, AlertTriangle } from 'lucide-react';
 import type { AssessmentOption, ReportTemplate } from '../../hooks/useReportingCenter';
 
 const REPORT_TYPES = [

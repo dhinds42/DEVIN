@@ -78,7 +78,7 @@ export function usePermissions(): PermissionsState {
       void logServerEvent({
         module_name: 'RBAC',
         event_name:  isPermissionDenied ? 'permission_denied' : 'permissions_fetch_failed',
-        severity:    isPermissionDenied ? 'warn' : 'error',
+        severity:    isPermissionDenied ? 'warning' : 'error',
         message:     isPermissionDenied
           ? `Permission denied fetching permissions for role: ${role}`
           : `Failed to fetch permissions: ${msg}`,

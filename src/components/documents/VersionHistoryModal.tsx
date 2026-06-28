@@ -52,7 +52,7 @@ export default function VersionHistoryModal({
   const handleDownloadVersion = async (v: DocVersion) => {
     try {
       onDownloadVersion(v);
-    } catch {}
+    } catch { /* ignore download errors */ }
   };
 
   return (

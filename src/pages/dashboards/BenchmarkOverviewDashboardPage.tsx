@@ -1,9 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  BarChart2, TrendingUp, Database, Globe,
-  CheckCircle, Clock, Plus, ArrowRight,
-  BookOpen, Layers, RefreshCw, Trophy,
+  BarChart2, TrendingUp, Database, Globe, Plus, ArrowRight, Layers, Trophy,
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -65,7 +63,7 @@ export default function BenchmarkOverviewDashboardPage() {
     const modeSet = new Set<string>();
     history.forEach(h => { if (h.transportation_mode) modeSet.add(h.transportation_mode); });
     categories.forEach(c => {
-      const mode = (c as Record<string, unknown>)?.transportation_mode as string | undefined;
+      const mode = (c as unknown as Record<string, unknown>)?.transportation_mode as string | undefined;
       if (mode) modeSet.add(mode);
     });
     return MODES.map(mode => ({

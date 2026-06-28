@@ -53,7 +53,7 @@ export default function ScorecardDashboardPage() {
       .select('id, organization_id, transportation_mode, status, created_at, organizations(name)')
       .eq('id', assessmentId)
       .single()
-      .then(({ data }) => { if (data) setAssessment(data as Assessment); });
+      .then(({ data }) => { if (data) setAssessment(data as unknown as Assessment); });
   }, [assessmentId]);
 
   // Load assessment list for picker
@@ -63,7 +63,7 @@ export default function ScorecardDashboardPage() {
       .select('id, organization_id, transportation_mode, status, created_at, organizations(name)')
       .order('created_at', { ascending: false })
       .limit(30)
-      .then(({ data }) => { if (data) setAssessments(data as Assessment[]); });
+      .then(({ data }) => { if (data) setAssessments(data as unknown as Assessment[]); });
   }, []);
 
   const handleBuild = async () => {
