@@ -1,0 +1,105 @@
+-- Seed 14 extraction templates (confidence on 0-10 scale)
+INSERT INTO extraction_templates (
+  template_name, source_group, source_name, report_type, file_type,
+  expected_metrics_json, extraction_rules_json, required_fields_json,
+  output_schema_json, confidence_threshold
+) VALUES
+
+('ATRI Operational Costs of Trucking',
+ 'ATRI Research Reports','Operational Costs of Trucking','research_report','pdf',
+ '[{"metric":"cost_per_mile_total","unit":"$/mile"},{"metric":"fuel_cost_per_mile","unit":"$/mile"},{"metric":"driver_wages_per_mile","unit":"$/mile"},{"metric":"insurance_per_mile","unit":"$/mile"},{"metric":"maintenance_per_mile","unit":"$/mile"},{"metric":"depreciation_per_mile","unit":"$/mile"},{"metric":"operating_ratio","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["cost per mile","cents per mile","operating ratio"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year","transportation_mode"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.0),
+
+('ATRI Driver Detention Research',
+ 'ATRI Research Reports','Truck Driver Detention Research','research_report','pdf',
+ '[{"metric":"avg_detention_hours_per_trip","unit":"hours"},{"metric":"detention_cost_per_hour","unit":"$/hour"},{"metric":"annual_detention_cost_per_driver","unit":"$"},{"metric":"pct_trips_with_detention","unit":"%"},{"metric":"productivity_loss_pct","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["detention","wait time","dwell time","hours","facility"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.5),
+
+('ATRI Diesel Technician Shortage',
+ 'ATRI Research Reports','Cost of Diesel Technician Shortage','research_report','pdf',
+ '[{"metric":"tech_vacancy_rate_pct","unit":"%"},{"metric":"avg_days_to_fill_position","unit":"days"},{"metric":"downtime_cost_per_unit_per_day","unit":"$/day"},{"metric":"avg_hourly_wage_technician","unit":"$/hour"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["technician","vacancy","shortage","downtime","wage"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.0),
+
+('ATRI Driver Demographics',
+ 'ATRI Research Reports','Trucking Industry Driver Demographics','research_report','pdf',
+ '[{"metric":"avg_driver_age","unit":"years"},{"metric":"pct_drivers_female","unit":"%"},{"metric":"pct_drivers_minority","unit":"%"},{"metric":"avg_years_experience","unit":"years"},{"metric":"annual_driver_turnover_rate","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["driver","demographics","age","gender","experience","turnover"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.5),
+
+('ATRI Truck Parking Survey',
+ 'ATRI Research Reports','Truck Parking Survey','research_report','pdf',
+ '[{"metric":"pct_drivers_parking_hard_to_find","unit":"%"},{"metric":"avg_time_searching_parking","unit":"minutes"},{"metric":"avg_out_of_route_miles","unit":"miles"},{"metric":"annual_cost_per_driver_parking","unit":"$"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["parking","truck stop","rest area","availability","shortage"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.0),
+
+('ATRI Cargo Theft Annual Report',
+ 'ATRI Research Reports','Cargo Theft: Annual Report','research_report','pdf',
+ '[{"metric":"avg_cargo_theft_value_per_incident","unit":"$"},{"metric":"total_annual_incidents","unit":"count"},{"metric":"pct_theft_from_unsecured_parking","unit":"%"},{"metric":"pct_theft_full_truckload","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["theft","cargo","incident","commodity","value","loss"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.5),
+
+('ATRI Insurance Cost and Underwriting',
+ 'ATRI Research Reports','Insurance Cost and Underwriting Trends','research_report','pdf',
+ '[{"metric":"avg_liability_premium_per_truck","unit":"$"},{"metric":"yoy_premium_increase_pct","unit":"%"},{"metric":"nuclear_verdict_threshold_usd","unit":"$"},{"metric":"avg_claim_frequency_per_100_trucks","unit":"claims/100"},{"metric":"pct_carriers_coverage_declined","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["insurance","premium","coverage","liability","claim","nuclear verdict"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 9.0),
+
+('ATRI Crash Prediction Model',
+ 'ATRI Research Reports','Commercial Motor Vehicle Crash Prediction Model','research_report','pdf',
+ '[{"metric":"crash_rate_per_million_miles","unit":"crashes/million miles"},{"metric":"sms_score_threshold_high_risk","unit":"score"},{"metric":"speeding_violation_crash_multiplier","unit":"x"},{"metric":"fatigue_related_crash_pct","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["crash","accident","SMS","violation","OOS","prediction","rate"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 9.0),
+
+('ATRI Crash Accountability',
+ 'ATRI Research Reports','Crash Accountability Report','research_report','pdf',
+ '[{"metric":"pct_crashes_truck_at_fault","unit":"%"},{"metric":"pct_crashes_other_at_fault","unit":"%"},{"metric":"pct_crashes_shared_fault","unit":"%"},{"metric":"fatality_rate_per_fatal_crash","unit":"fatalities/crash"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["accountability","fault","crash","fatality","at-fault","police report"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.5),
+
+('ATRI Driver Health OSA NRCME',
+ 'ATRI Research Reports','Truck Driver Health and Medical Issues','research_report','pdf',
+ '[{"metric":"pct_drivers_obese_bmi_30plus","unit":"%"},{"metric":"pct_drivers_with_osa","unit":"%"},{"metric":"pct_drivers_hypertension","unit":"%"},{"metric":"pct_drivers_diabetes","unit":"%"},{"metric":"avg_driver_healthcare_cost_annual","unit":"$"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["health","obesity","OSA","sleep apnea","diabetes","hypertension","NRCME"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.5),
+
+('ATRI Driver-Facing Camera Technology',
+ 'ATRI Research Reports','Driver-Facing Camera Technology','research_report','pdf',
+ '[{"metric":"pct_fleets_using_inward_cameras","unit":"%"},{"metric":"crash_reduction_pct","unit":"%"},{"metric":"driver_acceptance_rating","unit":"score 1-5"},{"metric":"avg_annual_camera_cost_per_truck","unit":"$"},{"metric":"insurance_discount_pct","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["camera","dash cam","inward facing","driver behavior","distraction"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.0),
+
+('ExxonMobil Renewable Diesel',
+ 'ExxonMobil Land Fuels White Paper','ExxonMobil Renewable Diesel Technology Overview','white_paper','pdf',
+ '[{"metric":"ci_score_rd_gco2_mj","unit":"gCO2e/MJ"},{"metric":"rd_price_premium_over_ulsd","unit":"$/gallon"},{"metric":"ghg_reduction_vs_ulsd_pct","unit":"%"},{"metric":"rd_blend_compatibility_pct","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["renewable diesel","RD","carbon intensity","CI score","LCFS","GHG"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ExxonMobil","year":null,"mode":"trucking"}'::jsonb, 8.0),
+
+('ExxonMobil EV Readiness',
+ 'ExxonMobil Land Fuels White Paper','ExxonMobil EV Readiness for Commercial Fleets','white_paper','pdf',
+ '[{"metric":"ev_range_class8_miles","unit":"miles"},{"metric":"ev_tco_vs_diesel_pct","unit":"%"},{"metric":"charging_infrastructure_gap_pct","unit":"%"},{"metric":"grid_upgrade_cost_per_depot","unit":"$"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["electric","EV","battery","charging","TCO","range","infrastructure"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ExxonMobil","year":null,"mode":"trucking"}'::jsonb, 7.5),
+
+('ATRI Top Industry Issues Survey',
+ 'ATRI Research Reports','Trucking Industry Concerns Survey','research_report','pdf',
+ '[{"metric":"rank_1_industry_concern","unit":"text"},{"metric":"pct_respondents_driver_shortage","unit":"%"},{"metric":"pct_respondents_fuel_costs","unit":"%"},{"metric":"pct_respondents_insurance","unit":"%"},{"metric":"pct_respondents_regulations","unit":"%"}]'::jsonb,
+ '{"extract_metric_name":true,"extract_metric_definition":true,"extract_benchmark_value":true,"extract_unit":true,"extract_reporting_year":true,"extract_page_number":true,"extract_table_reference":true,"extract_transportation_mode":true,"extract_industry_segment":true,"extract_confidence_score":true,"table_keywords":["concerns","issues","survey","ranking","shortage","regulation"],"staging_destination":"benchmark_import_staging","requires_approval_before_publish":true}'::jsonb,
+ '["metric_name","benchmark_value","unit","reporting_year"]'::jsonb,
+ '{"metrics":[],"source":"ATRI","year":null,"mode":"trucking"}'::jsonb, 8.5)
+;
