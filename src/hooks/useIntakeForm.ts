@@ -10,7 +10,6 @@ import {
   type FieldValue,
 } from '../pages/assessment/intakeDefinitions';
 import { calculateTBHIScore, buildScoreInsertRows } from '../services/scoringEngine';
-import type { TransportationMode } from '../types';
 
 interface UseIntakeFormReturn {
   intakeId: string | null;
@@ -26,7 +25,7 @@ interface UseIntakeFormReturn {
   submitIntake: () => Promise<void>;
 }
 
-export function useIntakeForm(intakeId: string): UseIntakeFormReturn {
+export function useIntakeForm(intakeId: string | null): UseIntakeFormReturn {
   const { profile } = useAuth();
   const navigate = useNavigate();
 
@@ -122,7 +121,6 @@ export function useIntakeForm(intakeId: string): UseIntakeFormReturn {
     await saveToDb(latestFormData.current, latestSection.current);
 
     // Create assessment record
-    const companySection = latestFormData.current['company_profile'] || {};
     const { data: intakeRow } = await supabase
       .from('intake_submissions')
       .select('transportation_mode')
@@ -162,7 +160,7 @@ export function useIntakeForm(intakeId: string): UseIntakeFormReturn {
       const rows = buildScoreInsertRows(scoreResult, assessment.id, profile.organization_id);
       await supabase.from('tbhi_scores').insert(rows);
       await supabase.from('assessments').update({ overall_score: scoreResult.overallScore }).eq('id', assessment.id);
-    } catch (_) {
+    } catch {
       // Non-fatal — score can be recomputed from the report page
     }
 

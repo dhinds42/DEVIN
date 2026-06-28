@@ -10,7 +10,7 @@ export default function CheckoutSelectPage() {
   const navigate = useNavigate();
   const { profile } = useAuth();
   const { products, loading } = usePaymentProducts();
-  const { startCheckout, loading: checkoutLoading, error } = useCheckout();
+  const { startCheckout, error } = useCheckout();
   const [checkoutingId, setCheckoutingId] = useState<string | null>(null);
 
   const handleCheckout = async (product: PaymentProduct) => {
@@ -20,7 +20,6 @@ export default function CheckoutSelectPage() {
       productId: product.id,
       organizationId: profile.organization_id,
       profileId: profile.id,
-      organizationName: profile.organization_name ?? undefined,
       customerEmail: profile.email ?? undefined,
     });
 

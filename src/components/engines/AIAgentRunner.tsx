@@ -229,7 +229,7 @@ function AgentCard({
 
 // ─── Main export ──────────────────────────────────────────────────────────────
 
-export function AIAgentRunner({ contextId, contextType }: { contextId?: string; contextType?: string }) {
+export function AIAgentRunner({ contextId }: { contextId?: string; contextType?: string }) {
   const { agents, runs, loading, error, runningAgents, runAgent, refresh } = useAgentCenter();
   const [groupFilter, setGroupFilter] = useState<string>('all');
   const [providerFilter, setProviderFilter] = useState<string>('all');

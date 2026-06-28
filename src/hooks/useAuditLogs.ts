@@ -208,7 +208,7 @@ export function useAuditLogs(filters: AuditFilters = EMPTY_FILTERS, limit = 100)
           void logServerEvent({
             module_name: 'AuditLogs',
             event_name:  'realtime_subscription_failed',
-            severity:    'warn',
+            severity:    'warning',
             message:     `Audit logs realtime subscription failed: ${err?.message ?? status}`,
             metadata:    { channel: 'audit_logs_realtime', status },
           });
@@ -370,7 +370,7 @@ export function useVersionHistory(tableName?: string, recordId?: string, limit =
           void logServerEvent({
             module_name: 'VersionHistory',
             event_name:  'realtime_subscription_failed',
-            severity:    'warn',
+            severity:    'warning',
             message:     `Version history realtime subscription failed: ${err?.message ?? status}`,
             metadata:    { channel: 'version_history_realtime', status },
           });

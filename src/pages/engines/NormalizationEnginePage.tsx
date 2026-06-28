@@ -4,14 +4,14 @@ import {
   XCircle, Clock, BarChart3, Database, Zap, ChevronDown, ChevronRight,
   Search, Info, TrendingUp, TrendingDown, Minus, FlaskConical,
   ArrowRight, Layers, Shield, FileSpreadsheet, Plus, X,
-  Users, GitBranch, Sigma, BarChart2, Target, Gauge,
+  Users, GitBranch, Sigma, Target, Gauge,
 } from 'lucide-react';
 import {
   useNormalizationRuns, useRawDataIngestion, useNormalizedValues,
   useCategoryScores, usePeerRankings, useVarianceScores,
   NORMALIZATION_METHODS,
 } from '../../hooks/useNormalizationEngine';
-import type { RawDataRecord, NormalizedValue, NormalizationRun, CategoryScore, PeerRanking, VarianceScore } from '../../hooks/useNormalizationEngine';
+import type { RawDataRecord, NormalizationRun, CategoryScore } from '../../hooks/useNormalizationEngine';
 import { supabase } from '../../lib/supabase';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -240,7 +240,7 @@ function IngestForm({ onSuccess }: { onSuccess: () => void }) {
               ].map(f => (
                 <div key={f.key}>
                   <label className="block text-[10px] text-slate-500 mb-1">{f.label}</label>
-                  <input value={(row as Record<string, string>)[f.key]} onChange={e => setField(i, f.key, e.target.value)}
+                  <input value={(row as unknown as Record<string, string>)[f.key]} onChange={e => setField(i, f.key, e.target.value)}
                     placeholder={f.placeholder}
                     className="w-full bg-slate-700 border border-slate-600 rounded px-2 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
                 </div>
@@ -264,7 +264,7 @@ function IngestForm({ onSuccess }: { onSuccess: () => void }) {
               ].map(f => (
                 <div key={f.key}>
                   <label className="block text-[10px] text-slate-500 mb-1">{f.label}</label>
-                  <input type="number" value={(row as Record<string, string>)[f.key]}
+                  <input type="number" value={(row as unknown as Record<string, string>)[f.key]}
                     onChange={e => setField(i, f.key, e.target.value)}
                     placeholder={f.placeholder}
                     className="w-full bg-slate-700 border border-slate-600 rounded px-2 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />

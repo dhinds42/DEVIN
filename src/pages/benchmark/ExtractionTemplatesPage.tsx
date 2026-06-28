@@ -44,7 +44,7 @@ export default function ExtractionTemplatesPage() {
   }, {});
 
   const toggleGroup = (g: string) =>
-    setExpandedGroups(prev => { const s = new Set(prev); s.has(g) ? s.delete(g) : s.add(g); return s; });
+    setExpandedGroups(prev => { const s = new Set(prev); if (s.has(g)) s.delete(g); else s.add(g); return s; });
 
   const openAdd = () => setModal({ open: true, mode: 'add', data: { ...EMPTY } });
   const openEdit = (t: ExtractionTemplate) => setModal({ open: true, mode: 'edit', data: { ...t } });

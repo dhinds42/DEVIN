@@ -2,8 +2,7 @@ import React, { useState, useMemo } from 'react';
 import {
   Server, Search, RefreshCw, AlertTriangle, Info, AlertCircle,
   Zap, ChevronDown, ChevronRight, Filter, Activity, Shield,
-  Cpu, Receipt, BarChart3, GitBranch, Archive, CheckCircle2,
-  XCircle, Clock,
+  Cpu, Receipt, BarChart3, GitBranch, Archive, CheckCircle2, Clock,
 } from 'lucide-react';
 import {
   useServerLogs,

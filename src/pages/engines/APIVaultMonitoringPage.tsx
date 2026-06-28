@@ -2,10 +2,8 @@ import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Key, Shield, Activity, Upload, ChevronRight, RefreshCw,
-  AlertTriangle, CheckCircle2, XCircle, Clock, RotateCcw,
-  Eye, EyeOff, Plus, X, Trash2, Play, Zap, Database,
-  FileText, Search, ArrowRight, Info, Cpu, GitBranch,
-  BarChart3, TrendingUp, TrendingDown, Globe, FlaskConical,
+  AlertTriangle, CheckCircle2, XCircle, Clock, RotateCcw, Plus, X, Trash2, Play, Zap, Database,
+  FileText, Search, ArrowRight, Info, Cpu, Globe, FlaskConical,
 } from 'lucide-react';
 import { useAPIVault, useAPIMonitoring, useFileIngestion } from '../../hooks/useAPIVault';
 import type { VaultKey, IngestionJob } from '../../hooks/useAPIVault';
@@ -156,7 +154,6 @@ function VaultTab() {
   const [statusFilter, setStatusFilter] = useState('');
   const [modal, setModal] = useState<Partial<VaultKey> | null>(null);
   const [saving, setSaving] = useState(false);
-  const [showValues, setShowValues] = useState<Set<string>>(new Set());
   const [deleting, setDeleting] = useState<string | null>(null);
 
   const filtered = keys.filter(k =>
@@ -173,7 +170,6 @@ function VaultTab() {
     } finally { setSaving(false); }
   };
 
-  const toggleShow = (id: string) => setShowValues(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
   const isDueSoon = (key: VaultKey) => {
     if (!key.rotation_due || key.rotation_interval_days === 0) return false;
@@ -317,7 +313,7 @@ const ALERT_STATUS_BADGE: Record<string, string> = {
 };
 
 function MonitoringTab() {
-  const { logs, alerts, loading, providerStats, openAlerts, criticalAlerts, acknowledgeAlert, resolveAlert, reload } = useAPIMonitoring();
+  const { logs, alerts, loading, providerStats, openAlerts, acknowledgeAlert, resolveAlert, reload } = useAPIMonitoring();
   const [providerFilter, setProviderFilter] = useState('');
   const [showErrors, setShowErrors] = useState(false);
 

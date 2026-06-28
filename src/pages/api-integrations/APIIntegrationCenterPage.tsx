@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Plug, RefreshCw, CheckCircle2, XCircle, AlertTriangle,
-  Clock, Settings, ExternalLink, Activity, Database, Zap,
+  Clock, Settings, ExternalLink, Activity, Zap,
   Calendar, List, X, Key, GitBranch, ChevronDown, ChevronUp,
-  Globe, Shield, Tag, RotateCcw, ArrowRight, Layers, BookOpen,
+  Globe, Shield, RotateCcw, ArrowRight, Layers, BookOpen,
 } from 'lucide-react';
 import {
   useAPIIntegrations,
@@ -722,7 +722,7 @@ function LogRow({ log }: { log: SyncLog }) {
 
 type Tab = 'integrations' | 'endpoints' | 'keys' | 'schedules' | 'logs';
 
-const TABS: { key: Tab; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
+const TABS: { key: Tab; label: string; icon: React.ComponentType<{ size?: number | string }> }[] = [
   { key: 'integrations', label: 'Integrations',     icon: Plug },
   { key: 'endpoints',    label: 'Endpoint Browser',  icon: Globe },
   { key: 'keys',         label: 'Key Manager',       icon: Key },

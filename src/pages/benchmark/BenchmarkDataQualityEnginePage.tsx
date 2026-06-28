@@ -460,7 +460,7 @@ function ScoresTab({
 
 // ─── All Issues Tab ───────────────────────────────────────────────────────────
 function IssuesTab({
-  issues, onIssueClick, resolving,
+  issues, onIssueClick,
 }: {
   issues: QualityIssue[];
   onIssueClick: (i: QualityIssue) => void;
@@ -602,7 +602,7 @@ const TABS = [
 export default function BenchmarkDataQualityEnginePage() {
   const {
     runs, selectedRunId, selectedRun, issues, scores, checkSummary,
-    loading, running, resolving, stats,
+    running, resolving, stats,
     setSelectedRunId, triggerRun, resolveIssue, resolveAll, applyDecisionsToStaging,
     refresh,
   } = useBenchmarkDataQualityEngine();

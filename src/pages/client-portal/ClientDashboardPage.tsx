@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ClipboardList, FileText, ArrowRight } from 'lucide-react';
+import { ClipboardList, FileText } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useDashboardWidgets } from '../../hooks/useEngineData';
 import { ClientWidgetRenderer } from '../../components/engines/ClientWidgetRenderer';

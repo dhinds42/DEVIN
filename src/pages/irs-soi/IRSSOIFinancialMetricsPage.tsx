@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { BarChart3, Search, Filter, TrendingUp, TrendingDown } from 'lucide-react';
+import { BarChart3, Search, Filter } from 'lucide-react';
 import { useSOIFinancialFacts, computeFinancialRatios } from '../../hooks/useIRSSOI';
 
 const RATIO_LABELS: Record<string, string> = {

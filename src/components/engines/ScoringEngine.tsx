@@ -106,7 +106,8 @@ function evalExpression(expression: string, inputs: Record<string, number>): num
     }
     function parsePow(): number {
       const base = parseUnary();
-      if (peek()?.type === 'op' && peek()?.v === '^') {
+      const t = peek();
+      if (t?.type === 'op' && t.v === '^') {
         pos++;
         const exp = parseUnary();
         return Math.pow(base, exp);
@@ -382,7 +383,7 @@ function RiskRuleCard({ rule }: { rule: RiskRule }) {
             <span className={`text-xs px-1.5 py-0.5 rounded font-semibold capitalize ${ACTION_CFG[rule.action] ?? ACTION_CFG.notify}`}>{rule.action}</span>
           </div>
           {rule.description && <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{rule.description}</p>}
-          {cond?.field && (
+          {!!cond?.field && (
             <code className="block text-xs font-mono text-slate-600 mt-1 bg-white/60 px-1.5 py-0.5 rounded border border-white/80">
               {String(cond.field)} {String(cond.operator ?? '')} {cond.value !== undefined ? String(cond.value) : `${cond.min}–${cond.max}`}
             </code>

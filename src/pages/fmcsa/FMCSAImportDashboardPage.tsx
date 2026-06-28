@@ -1,7 +1,7 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import {
-  Shield, Upload, ArrowRight, AlertTriangle, CheckCircle2,
-  FileUp, Loader, AlertCircle, Copy, Clock, X, Cpu,
+  Shield, ArrowRight, AlertTriangle, CheckCircle2,
+  FileUp, Loader, AlertCircle, X, Cpu,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useCrashFacts, useBasicFacts, useImportProfiles, useCSVUpload, type UploadResult, type DQIssue } from '../../hooks/useFMCSA';
@@ -9,12 +9,12 @@ import { useDetectionRules, useFileDetector } from '../../hooks/useDatasetDetect
 
 export default function FMCSAImportDashboardPage() {
   const navigate = useNavigate();
-  const { profiles, loading: profilesLoading } = useImportProfiles();
+  const { profiles } = useImportProfiles();
   const { stats: crashStats, insert: insertCrash } = useCrashFacts();
   const { stats: basicStats, insert: insertBasic } = useBasicFacts();
   const { uploading, processFile } = useCSVUpload(insertCrash, insertBasic);
   const { rules } = useDetectionRules();
-  const { detecting, result: detectionResult, detectFile, reset: resetDetection } = useFileDetector(rules);
+  const { result: detectionResult, detectFile, reset: resetDetection } = useFileDetector(rules);
   const [uploadResult, setUploadResult] = useState<UploadResult | null>(null);
   const [recentIssues, setRecentIssues] = useState<DQIssue[]>([]);
   const dropZoneRef = useRef<HTMLDivElement>(null);

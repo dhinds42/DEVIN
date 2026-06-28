@@ -236,7 +236,6 @@ function AgentCard({ agent, prompts, runs, onRun, running }: {
   const meta = AGENT_META[agent.agent_type];
   const Icon = meta?.icon ?? Bot;
   const agentRuns = runs.filter(r => r.agent_type === agent.agent_type);
-  const lastRun = agentRuns[0];
   const successRate = agentRuns.length
     ? Math.round((agentRuns.filter(r => r.status === 'completed').length / agentRuns.length) * 100)
     : null;

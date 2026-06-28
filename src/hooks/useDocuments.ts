@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { validateUpload, secureStoragePath } from '../lib/uploadSecurity';
-import type { DocumentCategory, ReviewStatus, AIStatus, DocRecord, DocVersion, DocumentType } from '../types/documents';
+import type { DocumentCategory, ReviewStatus, DocRecord, DocVersion, DocumentType } from '../types/documents';
 
 interface UseDocumentsReturn {
   docs: DocRecord[];

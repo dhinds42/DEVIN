@@ -9,6 +9,7 @@ export interface QuestionSection {
   id: string; name: string; description: string | null; sort_order: number;
   icon: string | null; is_required: boolean; applies_to_all_modes: boolean;
   assessment_type: string; category: string | null;
+  transportation_mode_id: string | null;
 }
 export interface Question {
   id: string;
@@ -290,7 +291,7 @@ export function useRiskRules(modeId?: string) {
   return { rules, loading, refetch: fetch };
 }
 
-export function useRecommendationLibrary(modeId?: string) {
+export function useRecommendationLibrary(_modeId?: string) {
   return useTableData<RecommendationEntry>('recommendation_library', { is_active: true }, 'severity');
 }
 

@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ClipboardCheck, AlertTriangle, FileText, CheckCircle2, Clock,
   Brain, FolderOpen, RefreshCw, ChevronRight, Loader2,
-  Activity, ArrowRight, Zap, FilePlus, BadgeCheck,
-  Eye, TrendingUp, Users, BarChart3, Target, Sparkles, AlertOctagon,
+  Activity, ArrowRight, FilePlus, BadgeCheck,
+  Eye, TrendingUp, BarChart3, Target, Sparkles, AlertOctagon,
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -89,7 +89,7 @@ export default function DashboardPage() {
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
 
   const {
-    stats, recentIntakes, pendingReviews, inProgressAssessments,
+    stats, recentIntakes, pendingReviews,
     aiFindings, reportsReady, completedAssessments, missingDocOrgs,
     loading, refetch, triggerAIAnalysis, generateReport, approveReport, markReviewed,
   } = useConsultantDashboard();
@@ -445,10 +445,10 @@ function OverviewTab({ stats, intakes, pending, findings, missing, onTabChange }
         </QuickPanel>
 
         <QuickPanel
-          title="AI Findings" icon={Brain} count={aiFindings.length}
+          title="AI Findings" icon={Brain} count={findings.length}
           onSeeAll={() => onTabChange('findings')} color="error"
         >
-          {aiFindings.slice(0, 4).map(f => (
+          {findings.slice(0, 4).map(f => (
             <QuickRow key={f.id} primary={f.org_name} secondary={CAT_LABEL(f.category)}
               right={f.severity} rightLabel="severity"
               rightClass={f.severity === 'critical' ? 'text-error-600' : 'text-orange-600'} />

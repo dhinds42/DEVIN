@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Upload, CheckCircle, XCircle, Clock, AlertTriangle,
-  ArrowRight, FileText, TrendingUp, RefreshCw,
+  ArrowRight, TrendingUp,
   BarChart2, GitBranch, Inbox, ShieldAlert,
 } from 'lucide-react';
 import {
@@ -59,7 +59,7 @@ function StatusDot({ status }: { status: string }) {
 export default function ImportDashboardPage() {
   const { uploads, loading: uploadsLoading } = useBenchmarkFileUploads();
   const { records, loading: stagingLoading, stats: stagingStats } = useStagingRecords();
-  const { workflows, loading: workflowsLoading } = useIngestionWorkflows();
+  const { loading: workflowsLoading } = useIngestionWorkflows();
   const { stats: wfStats } = useWorkflowStats();
 
   const today = new Date();

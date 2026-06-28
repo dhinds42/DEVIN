@@ -3,7 +3,7 @@ import {
   AlertTriangle, CheckCircle2, Loader, ChevronLeft, ChevronRight,
   Copy, Clock, X,
 } from 'lucide-react';
-import { useCrashFacts, type FMCSACrashFact } from '../../hooks/useFMCSA';
+import { useCrashFacts } from '../../hooks/useFMCSA';
 
 export default function FMCSACrashReviewPage() {
   const { facts, loading, stats } = useCrashFacts(10000);
@@ -18,7 +18,7 @@ export default function FMCSACrashReviewPage() {
   const pageSize = 50;
 
   const uniqueStates = useMemo(() => {
-    const states = new Set(facts.map(f => f.report_state).filter(Boolean));
+    const states = new Set(facts.map(f => f.report_state).filter((s): s is string => Boolean(s)));
     return Array.from(states).sort();
   }, [facts]);
 

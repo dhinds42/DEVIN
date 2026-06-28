@@ -1,6 +1,6 @@
 import React from 'react';
 import { TrendingUp, TrendingDown, Minus, Activity, Shield, AlertTriangle, CheckCircle } from 'lucide-react';
-import { TBHIScoreResult, CategoryScoreResult, RiskBand, RISK_BANDS, getRiskBand, CATEGORY_LABELS } from '../../services/scoringEngine';
+import { TBHIScoreResult, RISK_BANDS, getRiskBand, CATEGORY_LABELS } from '../../services/scoringEngine';
 
 // ─── Score Ring ───────────────────────────────────────────────────────────────
 

@@ -70,8 +70,8 @@ export default function ClientDocumentsPage() {
       setSelectedFile(null);
       setDocType('other');
       setTimeout(() => setUploadSuccess(false), 3000);
-    } catch (err: any) {
-      setUploadError(err.message ?? 'Upload failed.');
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : 'Upload failed.');
     } finally {
       setUploading(false);
     }

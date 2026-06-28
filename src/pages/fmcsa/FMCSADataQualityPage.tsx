@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { ShieldAlert, Search, AlertTriangle, CheckCircle } from 'lucide-react';
+import { ShieldAlert, Search, CheckCircle } from 'lucide-react';
 import { useCrashFacts, useBasicFacts } from '../../hooks/useFMCSA';
 
 export default function FMCSADataQualityPage() {

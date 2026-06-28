@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import {
   ClipboardList, CreditCard, Inbox, FileX, Sparkles, BarChart2,
   Grid3X3, FileText, CheckCircle2, AlertTriangle, Upload, Activity, Cpu,
-  TrendingUp, TrendingDown, Users, Clock, RefreshCw, Zap, Database,
+  TrendingUp, TrendingDown, RefreshCw, Zap, Database,
   FileCheck, ShieldAlert, GitBranch, Send, AlertCircle, Shield,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';

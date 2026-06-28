@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, RefreshCw, ChevronDown, ChevronUp,
@@ -43,7 +43,7 @@ export default function TBHIScorePage() {
   const toggleCat = (cat: string) => {
     setExpandedCats(prev => {
       const next = new Set(prev);
-      next.has(cat) ? next.delete(cat) : next.add(cat);
+      if (next.has(cat)) next.delete(cat); else next.add(cat);
       return next;
     });
   };
@@ -224,7 +224,7 @@ export default function TBHIScorePage() {
                         Question Responses ({cat.questionsAnswered}/{cat.questionsTotal} answered)
                       </p>
                       <div className="space-y-1.5">
-                        {(cat.details as { field: string; score: number; maxScore: number }[]).map((d, i) => {
+                        {(cat.details as unknown as { field: string; score: number; maxScore: number }[]).map((d, i) => {
                           const pct = d.maxScore > 0 ? (d.score / d.maxScore) * 100 : 0;
                           const icon = pct >= 70 ? <CheckCircle size={12} className="text-emerald-500" /> :
                                        pct >= 40 ? <AlertTriangle size={12} className="text-amber-500" /> :

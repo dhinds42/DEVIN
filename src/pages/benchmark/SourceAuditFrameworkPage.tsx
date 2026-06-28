@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Database, Globe, Zap, RefreshCw, CheckCircle2, XCircle,
-  AlertTriangle, Clock, ExternalLink, Plus, Search, Filter,
-  Edit2, Trash2, Star, Shield, Activity, BarChart3,
-  ChevronDown, X, Check, ArrowUpRight, Plug, BookOpen,
+  Database, Zap, RefreshCw, CheckCircle2, XCircle,
+  AlertTriangle, Clock, ExternalLink, Plus, Search,
+  Edit2, Trash2, Star, Shield, Activity, BarChart3, X, Check, ArrowUpRight, Plug, BookOpen,
 } from 'lucide-react';
 import { useSourceAudit, type SourceAuditEntry, type SourceAuditInsert } from '../../hooks/useSourceAudit';
 

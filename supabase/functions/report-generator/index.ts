@@ -1,5 +1,4 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { requireAuth, verifyAssessmentOwnership, isUUID, jsonError } from "../_shared/auth.ts";
 

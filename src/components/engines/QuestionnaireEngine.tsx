@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import {
   useQuestionnaireSections, useQuestionBank, useAssessmentAnswers,
-  type Question, type QuestionSection,
+  type Question,
 } from '../../hooks/useEngineData';
 import { useQuestionnaireCompletion } from '../../hooks/useQuestionnaireCompletion';
 
@@ -444,7 +444,7 @@ export function QuestionnaireEngine({ assessmentId, modeId, assessmentType, read
   const { answers, saveAnswer } = useAssessmentAnswers(assessmentId);
   const [activeSection, setActiveSection] = useState(0);
   const [saving, setSaving] = useState<string | null>(null);
-  const [showSidebar, setShowSidebar] = useState(true);
+  const [showSidebar] = useState(true);
 
   const loading = sectionsLoading || questionsLoading;
 

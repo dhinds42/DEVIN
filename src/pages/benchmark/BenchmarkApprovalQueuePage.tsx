@@ -368,9 +368,7 @@ function QueueTab({
     (!statusF || r.review_status === statusF || r.staging_status === statusF)
   );
 
-  const allSelected = filtered.length > 0 && filtered.every(r => selected.has(r.staging_id));
-  const toggleAll   = () => setSelected(allSelected ? new Set() : new Set(filtered.map(r => r.staging_id)));
-  const toggle      = (id: string) => setSelected(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const toggle      = (id: string) => setSelected(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
   return (
     <div className="space-y-4">
@@ -581,7 +579,7 @@ export default function BenchmarkApprovalQueuePage() {
   const {
     queue, promoted, rejected, auditLog,
     stats, categories, indicators, peerGroups,
-    loading, saving,
+    saving,
     editRecord, approveRecord, rejectRecord, sendBack,
     batchApprove, batchReject, refresh,
   } = useBenchmarkApprovalQueue();

@@ -1,12 +1,9 @@
 import { useState } from 'react';
-import {
-  BarChart3, TrendingUp, TrendingDown, Minus, Database, Search, Globe,
-  CheckCircle2, XCircle, Clock, RefreshCw, BookOpen, Hash, Filter,
-  BarChart2, Layers, ExternalLink, AlertCircle, Activity,
+import { TrendingUp, TrendingDown, Minus, Database, Search, Globe,
+  CheckCircle2, XCircle, Clock, RefreshCw, BookOpen, Hash, Filter, Layers, ExternalLink, AlertCircle, Activity,
 } from 'lucide-react';
 import {
-  useBenchmarkMetrics, useDataSourceCatalog, useIndicatorDictionary,
-  useIndicatorValues, usePaymentProducts,
+  useBenchmarkMetrics, useDataSourceCatalog, useIndicatorDictionary, usePaymentProducts,
   type BenchmarkMetric, type DataSourceCatalogEntry, type IndicatorEntry, type PaymentProduct,
 } from '../../hooks/useEngineData';
 

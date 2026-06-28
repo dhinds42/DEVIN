@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  Activity, AlertTriangle, CheckCircle2, XCircle, Clock, Shield,
-  BarChart3, RefreshCw, ChevronDown, ChevronRight, Info,
+  Activity, AlertTriangle, CheckCircle2, XCircle, Shield,
+  BarChart3, RefreshCw, ChevronDown, ChevronRight,
 } from 'lucide-react';
 import {
   useObservabilityEvents, useSystemMetrics, useValidationResults, usePerformanceThresholds,
@@ -47,7 +47,7 @@ export default function ObservabilityDashboardPage() {
   const [resolvedFilter, setResolvedFilter] = useState(false);
 
   const toggleGroup = (g: string) =>
-    setExpandedGroup(prev => { const s = new Set(prev); s.has(g) ? s.delete(g) : s.add(g); return s; });
+    setExpandedGroup(prev => { const s = new Set(prev); if (s.has(g)) s.delete(g); else s.add(g); return s; });
 
   const refreshAll = () => { refreshEvents(); refreshMetrics(); refreshVal(); };
 
@@ -256,7 +256,7 @@ export default function ObservabilityDashboardPage() {
                 </div>
               </div>
               <div className="space-y-3">
-                {byGroup.map(({ group, total, pass, fail }) => {
+                {byGroup.map(({ group, total, pass }) => {
                   const isOpen = expandedGroup.has(group);
                   const groupResults = valResults.filter(r => r.validation_group === group);
                   return (

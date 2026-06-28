@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Activity, AlertTriangle, CheckCircle, XCircle,
-  Clock, RefreshCw, ArrowRight, Wifi, WifiOff,
-  TrendingUp, TrendingDown, Shield, Database, Zap,
+  Activity, AlertTriangle, CheckCircle,
+  Clock, RefreshCw, ArrowRight, Wifi, Shield, Database, Zap,
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -69,7 +68,7 @@ function APIStatusBadge({ status }: { status: string }) {
 }
 
 export default function SourceHealthDashboardPage() {
-  const { sources, stats, staleSources, highPriorityIssues, syncLogs, loading: feedLoading, reload } = useFeedHealth();
+  const { sources, stats, staleSources, highPriorityIssues, loading: feedLoading, reload } = useFeedHealth();
   const { integrations, loading: apiLoading } = useAPIIntegrations();
 
   const loading = feedLoading || apiLoading;
@@ -108,7 +107,6 @@ export default function SourceHealthDashboardPage() {
   ], [stats]);
 
   // Recent sync activity
-  const recentLogs = syncLogs.slice(0, 8);
 
   return (
     <PageWrapper>

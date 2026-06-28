@@ -323,7 +323,7 @@ export default function BenchmarkDashboardPage() {
                   return (
                     <tr key={h.id} className="hover:bg-navy-50/50 transition-colors">
                       <td className="py-3 pr-4 text-navy-800 font-medium max-w-[160px] truncate">
-                        {(h as any).metric?.metric_name ?? h.metric_id.slice(0, 8)}
+                        {(h as { metric?: { metric_name?: string } }).metric?.metric_name ?? h.metric_id.slice(0, 8)}
                       </td>
                       <td className="py-3 pr-4 text-navy-500">{src?.code ?? '—'}</td>
                       <td className="py-3 pr-4 text-navy-500">Q{h.period_quarter} {h.period_year}</td>

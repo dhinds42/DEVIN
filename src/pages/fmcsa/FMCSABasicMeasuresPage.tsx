@@ -18,7 +18,7 @@ export default function FMCSABasicMeasuresPage() {
 
   const avgMeasures = useMemo(() => {
     const filtered = facts.filter(f => !!f[measures[0]]);
-    if (!filtered.length) return measures.reduce((a, m) => ({ ...a, [m]: null }), {});
+    if (!filtered.length) return measures.reduce((a, m) => ({ ...a, [m]: null }), {} as Record<string, number | null>);
     return measures.reduce((a, m) => {
       const vals = filtered.map(f => f[m] as number).filter(v => v !== null);
       a[m] = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null;
@@ -134,7 +134,6 @@ export default function FMCSABasicMeasuresPage() {
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {filtered.map(fact => {
-                  const dqCount = (fact.dq_oos_exceeds_insp ? 1 : 0) + (fact.dq_viol_exceeds_insp ? 1 : 0) + (fact.dq_missing_denominator ? 1 : 0);
                   return (
                     <tr key={fact.measure_id} className="hover:bg-slate-50 transition-colors">
                       <td className="px-4 py-3 text-slate-900 font-medium">{fact.dot_number}</td>

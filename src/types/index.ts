@@ -330,6 +330,7 @@ export interface BenchmarkHistory {
   superseded_by?: string;
   confidence_score?: number;
   status: 'active' | 'draft' | 'deprecated';
+  transportation_mode?: string;
   created_at: string;
   updated_at: string;
 }

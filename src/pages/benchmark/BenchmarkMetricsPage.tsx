@@ -83,8 +83,8 @@ export default function BenchmarkMetricsPage() {
       };
       if (editId) await updateMetric(editId, payload);
       setModalOpen(false);
-    } catch (err: any) {
-      setError(err.message ?? 'Failed to save metric.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to save metric.');
     } finally {
       setSaving(false);
     }
@@ -224,7 +224,7 @@ export default function BenchmarkMetricsPage() {
                   <td colSpan={7} className="px-6 py-3">
                     <div className="text-sm text-navy-700">
                       {metric.description && <p className="mb-1"><strong>Description:</strong> {metric.description}</p>}
-                      <p><strong>Category:</strong> {(metric as any).benchmark_categories?.name ?? '—'}</p>
+                      <p><strong>Category:</strong> {(metric as { benchmark_categories?: { name?: string } }).benchmark_categories?.name ?? '—'}</p>
                       <p className="mt-1"><strong>Sort Order:</strong> {metric.sort_order}</p>
                     </div>
                   </td>

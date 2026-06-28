@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
-  ArrowLeft, FileText, BarChart3, Shield, AlertTriangle, DollarSign, Truck,
-  Download, FileDown, Table, Printer, RefreshCw, CheckCircle2, XCircle,
-  AlertCircle, Info, TrendingUp, TrendingDown, Star, Target, Clock,
+  ArrowLeft, FileText, BarChart3, Shield, AlertTriangle, DollarSign, Truck, FileDown, Table, Printer, RefreshCw, CheckCircle2, XCircle,
+  AlertCircle, Info, TrendingUp, Star, Target, Clock,
 } from 'lucide-react';
 import { exportPDF, exportWord, exportExcel } from '../../services/reportExporter';
 import { useReportDetail } from '../../hooks/useReportingCenter';
@@ -105,15 +104,15 @@ function RisksView({ risks }: { risks: RD[] }) {
   return (
     <div className="space-y-3">
       {risks.map((r, i) => (
-        <div key={i} className={`rounded-xl border p-5 ${SEV_CLS[(r.severity as string) ?? 'neutral'] ?? SEV_CLS.neutral}`}>
+        <div key={i} className={`rounded-xl border p-5 ${SEV_CLS[((r.severity as string) ?? 'neutral') as keyof typeof SEV_CLS] ?? SEV_CLS.neutral}`}>
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="w-6 h-6 rounded-full bg-white/60 border border-current/20 flex items-center justify-center text-xs font-bold">{(r.rank as number) ?? i + 1}</span>
             <span className="font-semibold text-sm">{r.title as string}</span>
             <SevBadge s={r.severity as string} />
           </div>
           <p className="text-sm mb-2">{r.description as string}</p>
-          {r.potential_impact && <p className="text-xs italic mb-2"><strong>Impact:</strong> {r.potential_impact as string}</p>}
-          {r.mitigation && (
+          {!!r.potential_impact && <p className="text-xs italic mb-2"><strong>Impact:</strong> {r.potential_impact as string}</p>}
+          {!!r.mitigation && (
             <p className="text-xs font-medium flex items-start gap-1.5">
               <Shield size={11} className="flex-shrink-0 mt-0.5" />{r.mitigation as string}
             </p>
@@ -135,21 +134,21 @@ function RecsView({ recs }: { recs: RD[] }) {
           </span>
           <div className="flex-1 min-w-0">
             <p className="font-semibold text-navy-900 text-sm mb-0.5">{r.action as string}</p>
-            {(r.expected_impact ?? r.estimated_impact) && (
+            {!!(r.expected_impact ?? r.estimated_impact) && (
               <p className="text-xs text-navy-500 mb-2">{(r.expected_impact ?? r.estimated_impact) as string}</p>
             )}
             <div className="flex flex-wrap gap-2">
-              {(r.timeline ?? r.timeframe) && (
+              {!!(r.timeline ?? r.timeframe) && (
                 <span className="text-xs text-navy-600 bg-navy-50 px-2 py-0.5 rounded-full flex items-center gap-1">
                   <Clock size={10} />{String(r.timeline ?? r.timeframe).replace('_', ' ')} days
                 </span>
               )}
-              {r.effort && (
+              {!!r.effort && (
                 <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${EFFORT[r.effort as keyof typeof EFFORT] ?? EFFORT.medium}`}>
                   {r.effort as string} effort
                 </span>
               )}
-              {r.owner && (
+              {!!r.owner && (
                 <span className="text-xs text-navy-500 bg-navy-50 px-2 py-0.5 rounded-full">{r.owner as string}</span>
               )}
             </div>
@@ -199,7 +198,6 @@ function BenchmarkTableView({ cats }: { cats: RD[] }) {
 function HealthCheckView({ d }: { d: RD }) {
   const [tab, setTab] = useState<'exec'|'scores'|'heatmap'|'benchmark'|'risks'|'plans'>('exec');
   const exec = d.executive_summary as RD;
-  const tbhi = d.tbhi_score as RD;
   const cats = (d.category_scores as RD[]) ?? [];
   const hm = (d.risk_heat_map as RD[]) ?? [];
   const bc = d.benchmark_comparison as RD;
@@ -233,7 +231,7 @@ function HealthCheckView({ d }: { d: RD }) {
           <div className="card p-6 border-l-4 border-l-primary-500">
             <p className="text-xl font-bold text-navy-900 mb-2">{exec.headline as string}</p>
             <p className="text-navy-600">{(exec.overall_health_statement ?? exec.statement) as string}</p>
-            {(exec.financial_impact_estimate ?? exec.financial_impact) && (
+            {!!(exec.financial_impact_estimate ?? exec.financial_impact) && (
               <div className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
                 <TrendingUp size={14} />{(exec.financial_impact_estimate ?? exec.financial_impact) as string}
               </div>
@@ -328,7 +326,7 @@ function HealthCheckView({ d }: { d: RD }) {
                 <div key={i} className="card p-4 flex items-start gap-3">
                   <span className="w-7 h-7 rounded-full bg-primary-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">{(o.rank as number) ?? i + 1}</span>
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-1"><span className="font-semibold text-navy-900 text-sm">{o.title as string}</span>{o.quick_win && <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Quick Win</span>}</div>
+                    <div className="flex flex-wrap items-center gap-2 mb-1"><span className="font-semibold text-navy-900 text-sm">{o.title as string}</span>{!!o.quick_win && <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Quick Win</span>}</div>
                     <p className="text-xs text-navy-500">{o.description as string}</p>
                     <p className="text-xs font-semibold text-emerald-700 mt-1">{o.potential_value as string}</p>
                   </div>
@@ -405,7 +403,7 @@ function GenericView({ d }: { d: RD }) {
           <div className="card p-6 border-l-4 border-l-primary-500">
             <p className="text-xl font-bold text-navy-900 mb-2">{exec.headline as string}</p>
             <p className="text-navy-600">{exec.statement as string}</p>
-            {exec.financial_impact && (
+            {!!exec.financial_impact && (
               <div className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
                 <TrendingUp size={14} />{exec.financial_impact as string}
               </div>
@@ -507,7 +505,7 @@ export default function ReportViewerPage() {
 
           <p className="text-xs text-navy-400 text-center pt-2 print:pt-4">
             Confidence {d?.confidence_score as number ?? 'N/A'}% · Generated {d?.generated_at ? new Date(d.generated_at as string).toLocaleString() : ''} · Powered by Claude Opus 4.7
-            {d?.benchmark_comparison && <span> · Includes benchmark data</span>}
+            {!!d?.benchmark_comparison && <span> · Includes benchmark data</span>}
           </p>
         </div>
       )}

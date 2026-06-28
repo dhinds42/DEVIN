@@ -12,7 +12,7 @@ import { createDebugHook } from '../../utils/createDebugHook';
 import { useCurrentUserRole, useUserRoles, UserRole } from '../../hooks/useRBAC';
 import {
   useAuditLogs, useAuditStats, useVersionHistory, useVersionStats,
-  useAuditTables, AuditFilters, EMPTY_FILTERS, type RealtimeStatus,
+  useAuditTables, AuditFilters, type RealtimeStatus,
 } from '../../hooks/useAuditLogs';
 import { useChangeTracking } from '../../hooks/useChangeTracking';
 import { useAPIVault } from '../../hooks/useAPIVault';
@@ -849,7 +849,7 @@ function ChangeTrackingTab() {
 // ─── API Keys Tab ─────────────────────────────────────────────────────────────
 
 function APIKeysTab() {
-  const { keys, loading, refetch } = useAPIVault();
+  const { keys, loading, reload: refetch } = useAPIVault();
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
 
   function toggleReveal(id: string) {
@@ -1034,15 +1034,17 @@ function SecuritySettingsTab() {
 
 // ─── RLS Policies Tab ────────────────────────────────────────────────────────
 
+interface RLSRow { tablename: string; policy_count: number; has_rls: boolean; }
+
 function RLSPoliciesTab() {
-  const [rlsData, setRlsData] = useState<any[]>([]);
+  const [rlsData, setRlsData] = useState<RLSRow[]>([]);
   const [loading, setLoading] = useState(true);
   const { wrap } = createDebugHook('SecurityModule');
 
   useMemo(() => {
     wrap('Fetch Security Settings', async () => {
-      const { data } = await supabase.rpc('get_rls_policy_summary' as any);
-      return (data ?? []) as any[];
+      const { data } = await supabase.rpc('get_rls_policy_summary' as never);
+      return (data ?? []) as RLSRow[];
     })
       .then(rows => { setRlsData(rows); setLoading(false); })
       .catch(() => setLoading(false));
@@ -1111,7 +1113,7 @@ function RLSPoliciesTab() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
-              {displayData.map((row: any) => (
+              {displayData.map((row) => (
                 <tr key={row.tablename} className="hover:bg-slate-50/50">
                   <td className="px-5 py-3 font-mono text-xs text-slate-700">{row.tablename}</td>
                   <td className="px-5 py-3">

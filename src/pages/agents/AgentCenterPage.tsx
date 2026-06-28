@@ -9,7 +9,7 @@ import LLMCostTab from './LLMCostTab';
 
 type Tab = 'dashboard' | 'prompts' | 'logs' | 'cost' | 'config';
 
-const TABS: { key: Tab; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
+const TABS: { key: Tab; label: string; icon: React.ComponentType<{ size?: number | string }> }[] = [
   { key: 'dashboard', label: 'Dashboard',      icon: LayoutDashboard },
   { key: 'prompts',   label: 'Prompt Manager',  icon: BookOpen },
   { key: 'logs',      label: 'Agent Logs',      icon: Activity },

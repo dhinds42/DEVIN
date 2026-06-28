@@ -213,7 +213,7 @@ Deno.serve(async (req: Request) => {
           {
             type: "text",
             text: EXTRACTION_SYSTEM_PROMPT,
-            // @ts-ignore
+            // @ts-expect-error cache_control is supported
             cache_control: { type: "ephemeral" },
           },
         ],

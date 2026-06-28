@@ -211,8 +211,8 @@ export default function BenchmarkHistoryPage() {
                         {field.replace(/_/g, ' ')}
                       </td>
                       {compareRecords.map(r => {
-                        const val = (r as any)[field];
-                        const vals = compareRecords.map(cr => (cr as any)[field]).filter((v): v is number => v != null);
+                        const val = (r as unknown as Record<string, number | null>)[field];
+                        const vals = compareRecords.map(cr => (cr as unknown as Record<string, number | null>)[field]).filter((v): v is number => v != null);
                         const max = Math.max(...vals);
                         const isMax = val === max && vals.length > 1;
                         return (

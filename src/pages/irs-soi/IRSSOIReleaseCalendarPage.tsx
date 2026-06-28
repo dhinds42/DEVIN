@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, CheckCircle2, AlertTriangle, Calendar } from 'lucide-react';
+import { Clock, Calendar } from 'lucide-react';
 import { useReleaseCalendar, MONITORING_STATUS_STYLES, RELEVANCE_STYLES } from '../../hooks/useIRSSOI';
 
 export default function IRSSOIReleaseCalendarPage() {

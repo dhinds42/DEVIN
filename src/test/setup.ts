@@ -8,6 +8,6 @@ vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'test-anon-key');
 // crypto.randomUUID is available in Node 18+, but ensure jsdom has it
 if (typeof globalThis.crypto === 'undefined') {
   const { webcrypto } = await import('crypto');
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   (globalThis as unknown as Record<string, unknown>).crypto = webcrypto;
 }

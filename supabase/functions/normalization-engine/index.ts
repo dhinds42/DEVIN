@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { requireAuth, requireStaff, jsonError } from "../_shared/auth.ts";
+import { requireStaff, jsonError } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -40,13 +40,6 @@ async function requireAuthOrInternal(req: Request): Promise<{ db: ReturnType<typ
 function mean(vals: number[]): number {
   if (!vals.length) return 0;
   return vals.reduce((a, b) => a + b, 0) / vals.length;
-}
-
-function stdDev(vals: number[], mu?: number): number {
-  if (vals.length < 2) return 0;
-  const m = mu ?? mean(vals);
-  const variance = vals.reduce((acc, v) => acc + (v - m) ** 2, 0) / (vals.length - 1);
-  return Math.sqrt(variance);
 }
 
 function percentileValue(sorted: number[], pct: number): number {

@@ -2,10 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   BookOpen, Database, FlaskConical, GitBranch, Users, AlertTriangle,
-  BarChart3, ChevronRight, ExternalLink, RefreshCw, Play,
-  CheckCircle2, Clock, Calculator, FileText, Activity,
-  ArrowRight, Layers, Zap, Shield, TrendingUp, Upload,
-  Eye, XCircle, Pencil, Search,
+  BarChart3, ChevronRight, RefreshCw, Play,
+  CheckCircle2, Calculator, Activity,
+  ArrowRight, Layers, Zap, Shield, XCircle, Search,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 

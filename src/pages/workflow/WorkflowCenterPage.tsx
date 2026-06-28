@@ -99,7 +99,7 @@ export default function WorkflowCenterPage() {
   const { profile } = useAuth();
   const {
     templates, activeWorkflows, executions,
-    loading, saving,
+    loading,
     activateTemplate, toggleWorkflow, deleteWorkflow,
     successRate, todayExecs, refresh,
   } = useWorkflowCenter(profile?.organization_id ?? null);

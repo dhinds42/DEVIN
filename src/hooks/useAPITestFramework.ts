@@ -212,7 +212,7 @@ export function useAPIErrorLog() {
   return { errors, loading, saving, stats, resolve, suppress, reload: load };
 }
 
-export function useAPIAlerts(keys: { id: string; source_name: string; expiration_date: string | null; last_tested: string | null; status: string }[]) {
+export function useAPIAlerts(keys: { id: string; source_name: string | null; expiration_date: string | null; last_tested: string | null; status: string }[]) {
   const expiringKeys = keys.filter(k => {
     if (!k.expiration_date || k.status !== 'active') return false;
     const daysLeft = (new Date(k.expiration_date).getTime() - Date.now()) / 86400000;

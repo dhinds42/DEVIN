@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import {
-  Fuel, BarChart3, Leaf, Zap, AlertTriangle, CheckCircle, Activity,
+  Fuel, BarChart3, Leaf, Zap, CheckCircle, Activity,
   Database, Globe, TrendingDown, TrendingUp, ChevronDown, ChevronRight,
-  FlaskConical, BookOpen, Layers, RefreshCw, ExternalLink, Info, X,
+  FlaskConical, BookOpen, Layers, RefreshCw, ExternalLink, Info,
 } from 'lucide-react';
 import {
-  useFuelBenchmarkSources, useFuelFactors, useFuelBaselines,
-  useFuelPerformanceMetrics, calculateFuelScore,
+  useFuelBenchmarkSources, useFuelFactors, useFuelBaselines, calculateFuelScore,
   type ScoringMode, type FuelScoreInput,
 } from '../../hooks/useFuelBenchmarkEngine';
 
@@ -165,7 +164,7 @@ function SourcesTab() {
         return (
           <div key={cat} className="bg-white rounded-xl border border-slate-200 overflow-hidden">
             <button className="w-full flex items-center justify-between p-4 hover:bg-slate-50 transition-colors"
-              onClick={() => setCollapsed(p => { const n = new Set(p); n.has(cat) ? n.delete(cat) : n.add(cat); return n; })}>
+              onClick={() => setCollapsed(p => { const n = new Set(p); if (n.has(cat)) n.delete(cat); else n.add(cat); return n; })}>
               <div className="flex items-center gap-3">
                 {isOpen ? <ChevronDown size={15} className="text-slate-400" /> : <ChevronRight size={15} className="text-slate-400" />}
                 <span className="text-sm font-semibold text-slate-900">{cat}</span>
@@ -323,7 +322,7 @@ function BaselinesTab() {
         return (
           <div key={cls} className="bg-white rounded-xl border border-slate-200 overflow-hidden">
             <button className="w-full flex items-center justify-between p-4 hover:bg-slate-50 transition-colors"
-              onClick={() => setCollapsed(p => { const n = new Set(p); n.has(cls) ? n.delete(cls) : n.add(cls); return n; })}>
+              onClick={() => setCollapsed(p => { const n = new Set(p); if (n.has(cls)) n.delete(cls); else n.add(cls); return n; })}>
               <div className="flex items-center gap-3">
                 {isOpen ? <ChevronDown size={15} className="text-slate-400" /> : <ChevronRight size={15} className="text-slate-400" />}
                 <span className="text-sm font-semibold text-slate-900">{cls}</span>

@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Activity, Search, AlertTriangle } from 'lucide-react';
-import { useCrashFacts, useBasicFacts, computeCarrierRiskScores, type FMCSARiskScore } from '../../hooks/useFMCSA';
+import { useCrashFacts, useBasicFacts, computeCarrierRiskScores } from '../../hooks/useFMCSA';
 
 export default function FMCSARiskScorePage() {
   const { facts: crashes, loading: crashLoading } = useCrashFacts();

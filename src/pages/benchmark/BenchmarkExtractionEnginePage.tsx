@@ -1,10 +1,10 @@
 import { useState, useMemo, useCallback } from 'react';
 import {
-  Cpu, Play, CheckCircle, XCircle, Clock, AlertTriangle,
+  Cpu, Play, CheckCircle, XCircle, AlertTriangle,
   RefreshCw, Eye, Download, FileText, FileSpreadsheet,
-  Database, Code, File, BarChart2, Shield, ChevronDown,
+  Database, Code, File, ChevronDown,
   ChevronRight, X, Flag, Layers, TrendingUp, Search,
-  CheckCircle2, Filter, Zap, ArrowRight,
+  CheckCircle2, Zap, ArrowRight,
 } from 'lucide-react';
 import {
   PageWrapper, SectionHeader, EmptyState, TabNav,
@@ -12,7 +12,6 @@ import {
 import {
   useBenchmarkExtractionEngine,
   type ExtractionRecord,
-  type ExtractionSummary,
 } from '../../hooks/useBenchmarkExtractionEngine';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -27,14 +26,6 @@ const FILE_TYPE_ICONS: Record<string, { icon: typeof FileText; color: string }> 
   xml:  { icon: Code,            color: 'text-orange-600' },
 };
 
-const SOURCE_TYPE_LABELS: Record<string, string> = {
-  atri:     'ATRI',
-  ata:      'ATA',
-  trb:      'TRB Research',
-  excel:    'Excel Workbook',
-  csv:      'CSV Data',
-  internal: 'Internal',
-};
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -363,7 +354,7 @@ function ExtractionJobsTab() {
 // ── Extracted Records Tab ─────────────────────────────────────────────────────
 
 function ExtractedRecordsTab() {
-  const { records, loadingRecords, summaries, approveRecord, rejectRecord, batchApprove } = useBenchmarkExtractionEngine();
+  const { records, loadingRecords, approveRecord, rejectRecord, batchApprove } = useBenchmarkExtractionEngine();
   const [selected, setSelected] = useState<ExtractionRecord | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [search, setSearch] = useState('');
@@ -394,7 +385,7 @@ function ExtractedRecordsTab() {
 
   const toggleSelect = (id: string) => setSelectedIds(prev => {
     const n = new Set(prev);
-    n.has(id) ? n.delete(id) : n.add(id);
+    if (n.has(id)) n.delete(id); else n.add(id);
     return n;
   });
 

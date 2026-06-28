@@ -35,7 +35,7 @@ function interpolate(template: string, data: ReportData): string {
 
 // ── Section type icons ────────────────────────────────────────────────────────
 
-const SECTION_ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const SECTION_ICONS: Record<string, React.ComponentType<{ size?: number | string; className?: string }>> = {
   cover:           FileText,
   toc:             LayoutList,
   summary:         Star,
@@ -229,7 +229,7 @@ function RiskHeatmap({ section, data }: { section: ReportSection; data: ReportDa
                 ) : (
                   <span className="text-xs text-slate-400">—</span>
                 )}
-                {data[driverKey] && (
+                {!!data[driverKey] && (
                   <p className="text-xs text-slate-500 mt-2 leading-tight">{String(data[driverKey])}</p>
                 )}
               </div>

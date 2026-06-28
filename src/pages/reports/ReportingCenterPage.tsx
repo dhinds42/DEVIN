@@ -13,13 +13,13 @@ import type { ReportTemplate } from '../../hooks/useReportingCenter';
 import NewReportModal from '../../components/reports/NewReportModal';
 
 // Icon resolver from template.icon string
-const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const ICON_MAP: Record<string, React.ComponentType<{ size?: number | string; className?: string }>> = {
   FileText, BarChart3, Shield, TrendingUp, DollarSign, Truck,
   AlertTriangle, Bot, Activity, GitBranch, Globe2, TrendingDown,
   LineChart, Star, Users, Cpu, Database, BookOpen,
 };
 
-function resolveIcon(name: string | null): React.ComponentType<{ size?: number; className?: string }> {
+function resolveIcon(name: string | null): React.ComponentType<{ size?: number | string; className?: string }> {
   return (name ? ICON_MAP[name] : null) ?? FileText;
 }
 
@@ -55,7 +55,7 @@ function TemplateCard({ template, typeLabel, typeColor, TypeIcon, onEdit, onDele
   template: ReportTemplate;
   typeLabel: string;
   typeColor: string;
-  TypeIcon: React.ComponentType<{ size?: number; className?: string }>;
+  TypeIcon: React.ComponentType<{ size?: number | string; className?: string }>;
   onEdit: (t: ReportTemplate) => void;
   onDelete: (id: string) => void;
 }) {
@@ -100,9 +100,8 @@ export default function ReportingCenterPage() {
 
   // Build dynamic type config from system templates
   const typeCfg = useMemo(() => {
-    const map: Record<string, { label: string; color: string; icon: React.ComponentType<{ size?: number; className?: string }> }> = {};
+    const map: Record<string, { label: string; color: string; icon: React.ComponentType<{ size?: number | string; className?: string }> }> = {};
     systemTemplates.forEach(t => {
-      const colorHex = t.color ?? '#1e40af';
       map[t.report_type] = {
         label: t.name,
         color: 'text-primary-700 bg-primary-50 border-primary-200',
